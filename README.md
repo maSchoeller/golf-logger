@@ -6,6 +6,12 @@ Selbstgebauter OBD2-Dongle (ESP32-S3) für einen VW Golf 7.5 mit eigener iPhone-
 Golf (CAN 500 kbit/s) → ESP32-Dongle (microSD-Puffer) → BLE → iPhone-App (CarPlay) → HTTPS → Azure
 ```
 
+## Inhalt
+
+- [site/](site/): Projektseite mit Stand, Bestellliste, Aufbauanleitung und App-Prototyp. Online unter <https://maschoeller.github.io/golf-logger/>, lokal `site/index.html` im Browser öffnen
+- [firmware/](firmware/): Programme für den ESP32: Logger und nachgebautes Motorsteuergerät für den Schreibtisch
+- [hardware/](hardware/): Platinenplan als Daten und ein Prüfprogramm dafür. Nach Änderungen `node hardware/pruefe-platine.mjs` und `node hardware/schreibe-seite.mjs` ausführen
+
 ## Dokumentation
 
 - [docs/stand.md](docs/stand.md): aktueller Stand, Meilensteine, offene Punkte
