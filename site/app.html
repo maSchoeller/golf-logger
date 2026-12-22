@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golf-Logger: App</title>
+<meta name="description" content="Klickbarer Entwurf der iPhone-App und der CarPlay-Kachel, mit erfundenen Werten.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+<a class="skip" href="#phone">Zum Inhalt</a>
+<nav class="nav" aria-label="Hauptmenü"><div class="wrap">
+  <a href="index.html">Golf-Logger</a><a href="index.html#teile">Teile</a><a href="aufbau.html">Aufbau</a><a href="app.html" aria-current="page">App</a>
+</div></nav>
+<header class="top"><div class="wrap">
+  <h1>Die App zum Anfassen</h1>
+  <p class="lead">Ein klickbarer Entwurf, alle Fahrten und Werte sind erfunden. Tippe dich durch und sag mir, was fehlt oder stört.</p>
+</div></header>
+<main class="wrap lab">
+  <div class="phone" id="phone" role="group" aria-label="iPhone mit dem Entwurf der App">
+    <div class="bar" aria-hidden="true"><span>8:13</span><svg viewBox="0 0 66 13" fill="#fff"><rect y="8" width="3" height="5" rx="1"/><rect x="5" y="5.500" width="3" height="7.500" rx="1"/><rect x="10" y="3" width="3" height="10" rx="1"/><rect x="15" width="3" height="13" rx="1"/><rect x="38.500" y=".5" width="23" height="12" rx="3.500" fill="none" stroke="#fff" opacity=".5"/><rect x="40" y="2" width="16" height="9" rx="2"/><rect x="63" y="4" width="2" height="5" rx="1" opacity=".5"/></svg></div>
+    <div class="scr push" id="v-fahrten" role="tabpanel" aria-labelledby="tb-fahrten"></div>
+    <div class="scr push live" id="v-live" role="tabpanel" aria-labelledby="tb-live" hidden></div>
+    <div class="scr push" id="v-auto" role="tabpanel" aria-labelledby="tb-auto" hidden></div>
+    <div class="scr detail" id="v-detail"></div>
+    <div class="tabs" role="tablist" aria-label="Bereiche der App">
+      <button role="tab" id="tb-fahrten" aria-controls="v-fahrten" data-v="fahrten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.500"/><circle cx="18" cy="5" r="2.500"/><path d="M8.500 19H16a3.500 3.500 0 0 0 0-7H8a3.500 3.500 0 0 1 0-7h7.500"/></svg>Fahrten</button>
+      <button role="tab" id="tb-live" aria-controls="v-live" data-v="live"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4.600 18a9.500 9.500 0 1 1 14.800 0"/><path d="m12 13.500 4-5"/><circle cx="12" cy="13.500" r="1.200" fill="currentColor"/></svg>Live</button>
+      <button role="tab" id="tb-auto" aria-controls="v-auto" data-v="auto"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 17v2.500M20 17v2.500M3 17h18v-4.500L19 11l-2-5.500H7L5 11l-2 1.500V17ZM5 11h14"/><path d="M6.500 14h1.500M16 14h1.500"/></svg>Auto</button>
+    </div>
+    <div class="dim"></div>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="sh"></div>
+  </div>
+  <div class="side">
+    <div><h2>Zustand umschalten</h2><p>So reagiert die App, wenn du fährst, parkst oder der Dongle noch nicht gekoppelt ist.</p>
+      <div class="seg" id="mode"><button data-m="fahrt">Fahrt</button><button data-m="geparkt">Geparkt</button><button data-m="neu">Erster Start</button></div></div>
+    <div><h2>Im Auto</h2>
+      <figure class="car"><div class="d">
+        <div class="dock" aria-hidden="true"><span>8:13</span><i class="b"></i><i class="g"></i><i></i></div>
+        <div class="map" aria-hidden="true"><svg viewBox="0 0 260 240" preserveAspectRatio="xMidYMid slice"><path d="M-10 70C60 60 90 110 150 90S230 20 280 30M40-10C50 60 20 130 60 260M150 90C160 150 210 170 280 175" fill="none" stroke="#3d4a57" stroke-width="11"/><path d="M118 250C120 190 140 150 150 90S200 40 280 30" fill="none" stroke="#4d9bff" stroke-width="10" stroke-linecap="round"/><path d="m118 182 13 30-13-7-13 7Z" fill="#fff"/></svg></div>
+        <div class="rcol"><div class="tile" id="tile" aria-live="off"></div><div class="off">Platz für andere Kacheln</div></div>
+      </div></figure>
+      <p class="small">Die Kachel erscheint auf dem CarPlay-Dashboard. Drei Werte, groß genug für einen Seitenblick. Hier wechselt sie alle 8 Sekunden, im Auto rechne ich mit 5 bis 15.</p></div>
+    <div><h2>Was bewusst fehlt</h2><p>Öltemperatur und Zylinderabschaltung: Für deinen Motor kenne ich noch keine bestätigte Abfrage. Tankbuch und Karte kommen später, wenn echte Fahrten da sind.</p></div>
+  </div>
+</main>
+<footer><div class="wrap small"><span>Golf-Logger, privates Projekt.</span><a href="https://github.com/maSchoeller/golf-logger">Quellcode auf GitHub</a></div></footer>
+<script src="js/parts.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>

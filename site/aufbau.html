@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golf-Logger: Aufbau</title>
+<meta name="description" content="Schritt für Schritt vom Selbsttest am Schreibtisch bis zur gelöteten Platine.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/aufbau.css">
+</head>
+<body>
+<a class="skip" href="#inhalt">Zum Inhalt</a>
+<nav class="nav" aria-label="Hauptmenü"><div class="wrap">
+  <a href="index.html">Golf-Logger</a><a href="index.html#teile">Teile</a><a href="aufbau.html" aria-current="page">Aufbau</a><a href="app.html">App</a>
+</div></nav>
+
+<header class="top"><div class="wrap">
+  <h1>Aufbau</h1>
+  <p class="lead">Vier Stufen. Die ersten drei kommen ohne Lötkolben aus. Gelötet wird erst, wenn echte Werte aus dem Golf auf dem Laptop stehen.</p>
+</div></header>
+
+<div class="stages"><div class="wrap">
+  <div class="seg" role="tablist" aria-label="Stufe wählen">
+    <button role="tab" id="t-selbsttest" aria-controls="selbsttest">Selbsttest</button>
+    <button role="tab" id="t-schreibtisch" aria-controls="schreibtisch">Schreibtisch</button>
+    <button role="tab" id="t-auto" aria-controls="auto">Auto</button>
+    <button role="tab" id="t-loeten" aria-controls="loeten">Löten</button>
+  </div>
+</div></div>
+
+<main id="inhalt">
+
+<section class="stage" id="selbsttest" role="tabpanel" aria-labelledby="t-selbsttest"><div class="wrap">
+  <div class="intro"><h2>Ein Board, ein Modul, vier Kabel</h2>
+    <p class="lead">Der ESP32 schickt sich selbst eine Nachricht durch das CAN-Modul. Kommt sie zurück, funktionieren Modul, Kabel und Firmware. Das geht, sobald die Dupont-Kabel da sind.</p></div>
+  <div class="cols">
+    <figure class="fig"><svg id="f1" viewBox="0 0 640 640" role="img" aria-label="Verdrahtung: ESP32 mit vier Kabeln am CAN-Modul"></svg>
+      <figcaption>Blick von oben. Die Stifte des ESP32 zeigen nach unten: Kabel von unten aufstecken, der Aufdruck oben gilt für den Stift darunter.</figcaption></figure>
+    <div>
+      <div class="block"><h3>Kabel</h3><ul class="wires" data-for="f1"></ul></div>
+      <div class="block"><h3>So gehst du vor</h3><ol class="steps" data-list="s1">
+        <li><p><b>ESP-IDF installieren.</b></p><p class="d">Das Werkzeug, das die Firmware übersetzt und aufspielt. Zu laden sind bis zu 1,8 GB. Danach liegt auf dem Desktop eine Verknüpfung, die ein fertig eingerichtetes Fenster öffnet. Alle Befehle mit „idf.py“ gehören dort hinein. Die zwei Zeilen hier kommen noch in ein normales PowerShell-Fenster. Findet es „eim“ nicht, ein neues Fenster öffnen.</p><pre><b>winget install Espressif.EIM-CLI</b>
+<b>eim install -i v6.1.1 --target esp32s3</b></pre></li>
+        <li><p><b>Boards und Module beschriften.</b></p><p class="d">Klebeband auf beide ESP32: „Logger“ und „Simulator, nie ans Auto“. Ebenso auf beide CAN-Module: „Auto“ und „Werkbank“. Hier brauchst du Logger und „Auto“.</p></li>
+        <li><p><b>Abschluss messen.</b></p><p class="d">Multimeter auf Ω, Spitzen an die zwei Schrauben, Modul ohne Strom. Notiere den Wert für beide Module. Steht bei einem schon etwa 120 Ω, nenn dieses „Werkbank“ und das andere „Auto“. Steht es bei beiden, lies vor dem Auto den Punkt „Beide Module zeigen 120 Ω“ weiter unten.</p></li>
+        <li><p><b>Abschluss einschalten, falls er offen ist.</b></p><p class="d">Ein Dupont-Kabel mit beiden Enden auf die zwei einzelnen Stifte neben der Schraubklemme stecken. Danach nochmal messen: jetzt etwa 120 Ω. Ändert sich nichts, Kabel wieder abziehen und den 120-Ω-Widerstand zwischen H und L klemmen. Beides muss vor dem Auto wieder weg.</p></li>
+        <li><p><b>Vier Kabel stecken.</b></p><p class="d">USB bleibt dabei ab. Es gilt immer der Aufdruck auf deinem Modul, nicht die Reihenfolge im Bild. TX geht zu TX und RX zu RX, hier wird nicht gekreuzt.</p></li>
+        <li><p><b>USB an den Laptop, Firmware aufspielen.</b></p><p class="d">Buchse mit der Beschriftung COM oder UART. Statt COM5 deinen Anschluss eintragen, er steht im Geräte-Manager unter „Anschlüsse“. Im ESP-IDF-Fenster vom Desktop:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger</b>
+<b>idf.py build</b>
+<b>idf.py -p COM5 flash monitor</b></pre></li>
+        <li><p><b>Selbsttest starten.</b></p><p class="d">In der Konsole eintippen, die sich gerade geöffnet hat. Nie mit angeschlossenem Auto. So sieht ein Erfolg aus:</p><pre><b>selbsttest ja</b>
+Ich prüfe zuerst, ob wirklich niemand am Bus hängt ...
+Selbsttest bestanden: Die Nachricht ging durch das
+CAN-Modul und kam richtig zurück.</pre></li>
+      </ol></div>
+      <div class="block"><h3>Wenn es nicht klappt</h3>
+        <details><summary>Der Laptop findet das Board nicht</summary><p>Meist ist es ein reines Ladekabel. Nimm ein USB-Kabel, mit dem du schon Daten übertragen hast, oder die andere Buchse am Board.</p></details>
+        <details><summary>Der Selbsttest meldet einen Fehler</summary><p>Zuerst TX und RX am Modul prüfen, dann 3V3 und GND. Dann ohne Strom den 120-Ω-Abschluss nachmessen. Zuletzt das zweite Modul probieren, auch das braucht für den Test den Abschluss: Klappt es damit, ist das erste defekt.</p></details>
+        <details><summary>Beide Module zeigen 120 Ω</summary><p>Am Schreibtisch darf das so bleiben. Ans Auto darf keins davon: Dort sitzt der Abschluss schon. Löte vorher am Modul „Auto“ den kleinen Widerstand zwischen CANH und CANL aus. Miss nach, es ist der mit 120 Ω, nicht der mit 10 kΩ.</p></details>
+        <details><summary>Darf ich das Modul an 5 V hängen?</summary><p>Nein, immer 3V3. Mit 5 V liegt am Eingang des ESP32 zu viel Spannung an.</p></details>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stage" id="schreibtisch" role="tabpanel" aria-labelledby="t-schreibtisch" hidden><div class="wrap">
+  <div class="intro"><h2>Das zweite Board spielt den Golf</h2>
+    <p class="lead">Es antwortet wie ein Motorsteuergerät, mit erfundenen Werten. So übst du alle Handgriffe, bevor etwas ans Auto kommt. Du brauchst dafür den zweiten ESP32.</p></div>
+  <div class="cols">
+    <figure class="fig"><svg id="f2" viewBox="0 0 930 690" role="img" aria-label="Verdrahtung: zwei ESP32 über zwei CAN-Module verbunden"></svg>
+      <figcaption>Der Logger und der nachgebaute Golf („Simulator“) sind gleich verkabelt. Zwischen den Modulen laufen nur zwei Adern.</figcaption></figure>
+    <div>
+      <div class="block"><h3>Kabel</h3><ul class="wires" data-for="f2"></ul></div>
+      <div class="block"><h3>So gehst du vor</h3><ol class="steps" data-list="s2">
+        <li><p><b>Zweites Board genauso verkabeln.</b></p><p class="d">USB am Logger abziehen. Das zweite Board ohne USB verkabeln: gleiche vier Kabel, Modul „Werkbank“. Dann nur dieses Board per USB anstecken. Über die Verknüpfung ein zweites ESP-IDF-Fenster öffnen, das erste nimmt weiter Befehle für den Logger an:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\simulator</b>
+<b>idf.py build</b>
+<b>idf.py -p COM6 flash monitor</b></pre></li>
+        <li><p><b>Module verbinden.</b></p><p class="d">Beide USB-Kabel abziehen. Zwei Stück Litze, etwa 10 cm, Enden 6 mm abisolieren und verdrillen. H an H, L an L festschrauben und kurz daran ziehen.</p></li>
+        <li><p><b>Abschluss nur am Modul „Werkbank“.</b></p><p class="d">Am Modul „Auto“ die Brücke oder den losen Widerstand abnehmen. Am Modul „Werkbank“ die zwei Stifte mit einem Dupont-Kabel verbinden, falls du dort nicht schon 120 Ω gemessen hast. Hilft das nicht, den 120-Ω-Widerstand zusammen mit den Litzen an H und L festschrauben. Ohne Strom nachmessen: etwa 120 Ω.</p></li>
+        <li><p><b>Beide Boards an denselben Laptop.</b></p><p class="d">Erst jetzt wieder USB anstecken. So haben beide dieselbe Masse. Jedes Board hat sein eigenes Fenster und seinen eigenen COM-Anschluss. Ist die Konsole eines Boards zu, öffnest du sie in dessen Ordner ohne neues Aufspielen, zum Beispiel für den Logger:</p><pre><b>idf.py -p COM5 monitor</b></pre></li>
+        <li><p><b>Werte abfragen.</b></p><p class="d">Im Fenster des Loggers. Nach „freigabe“ meldet er, dass es auf dem Bus still ist. Am Schreibtisch ist das normal, weil der Simulator nur antwortet. „live“ endet mit der Eingabetaste.</p><pre><b>freigabe</b>
+<b>werte</b>
+<b>live</b></pre></li>
+        <li><p><b>Prüfen, ob er von selbst aufhört.</b></p><p class="d">Während „live“ läuft, im Fenster des Simulators den Motor abstellen. Der Logger muss nach etwa 5 Sekunden melden, dass er nur noch zuhört. Damit endet auch die Freigabe.</p><pre><b>motor aus</b></pre></li>
+      </ol></div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stage" id="auto" role="tabpanel" aria-labelledby="t-auto" hidden><div class="wrap">
+  <div class="intro"><h2>Die ersten echten Werte</h2>
+    <p class="lead">Am Golf hängen nur drei Leitungen: Masse, CAN-High und CAN-Low. Den Strom liefert der Laptop. Pin 16 führt immer Batteriespannung und bleibt deshalb abgetrennt.</p></div>
+  <div class="cols">
+    <figure class="fig"><svg id="f3" viewBox="0 0 640 880" role="img" aria-label="Verdrahtung: OBD-Kabel, CAN-Modul, ESP32 und Laptop"></svg>
+      <figcaption>Pin-Nummern wie beim Blick auf die Buchse im Auto. Am Stecker und auf der Lötseite ist alles gespiegelt, deshalb zählen nur die eingeprägten Nummern.</figcaption></figure>
+    <div>
+      <div class="block"><h3>Vorher lesen</h3><ul class="rules">
+        <li><b>Laptop nur im Akkubetrieb</b><span>Kein Ladegerät, kein anderes Netzgerät am Laptop.</span></li>
+        <li><b>Im Stand, im Freien</b><span>Nie während der Fahrt tippen. Kabel weg von den Pedalen.</span></li>
+        <li><b>Danach abziehen</b><span>Nach jeder Messung, bis der Ruhestrom geprüft ist.</span></li>
+        <li><b>Warnleuchte oder Merkwürdiges?</b><span>Sofort abziehen, Zündung aus, eine Minute warten.</span></li>
+      </ul></div>
+      <div class="block"><h3>Kabel</h3><ul class="wires" data-for="f3"></ul></div>
+      <div class="block"><h3>So gehst du vor</h3><ol class="steps" data-list="s3">
+        <li><p><b>Eine Buchse vom Splitter abschneiden.</b></p><p class="d">Weit weg vom Stecker, damit genug Kabel bleibt. Der Splitter steckt dabei nirgends. Danach seinen Schalter auf EIN stellen und so lassen.</p></li>
+        <li><p><b>Jede Ader durchklingeln.</b></p><p class="d">Den Kabelmantel ein Stück entfernen, jede Ader etwa 6 mm abisolieren und auseinanderspreizen. Multimeter auf Piepton. Eine Spitze an Pin 4 des Steckers, mit der anderen die Ader suchen, die piept. Beschriften, weiter mit 5, 6, 14 und 16, dann alle übrigen Pins. Auf die Farben ist kein Verlass. Zum Schluss den Schalter auf AUS stellen und notieren, welche Pins nicht mehr piepen, dann zurück auf EIN. Trennt er Pin 16 nicht, ersetzt er das Abziehen nicht.</p></li>
+        <li><p><b>Pin 16 gegen alle anderen prüfen.</b></p><p class="d">Schalter auf EIN. Es darf nirgends piepen. Danach Pin 16 und jede unbenutzte Ader einzeln mit Schrumpfschlauch oder Klebeband isolieren. Nur Pin 1 bleibt noch offen, er wird gleich gemessen. Die freien Enden von 1, 4, 5, 6 und 14 auseinanderspreizen und festkleben, damit sich nichts berührt.</p></li>
+        <li><p><b>Abschluss am Modul „Auto“ prüfen.</b></p><p class="d">USB an beiden Boards abziehen. Die zwei Litzen zum Modul „Werkbank“ lösen, sonst misst du dessen Abschluss mit. „Werkbank“ und der Simulator bleiben ab jetzt weg. Am Modul „Auto“ Brücke und losen Widerstand abnehmen und ohne Strom an den zwei Schrauben messen: Es dürfen keine 120 Ω mehr sein, der Golf hat seinen Abschluss schon.</p></li>
+        <li><p><b>Nur das Kabel einstecken und messen.</b></p><p class="d">Noch ohne Elektronik, Multimeter auf Gleichspannung, schwarze Spitze an Pin 4. Bei eingeschalteter Zündung:</p><table class="exp"><tr><td>Pin 5</td><td>0 V</td></tr><tr><td>Pin 6 und 14</td><td>je etwa 2 bis 3 V</td></tr></table><p class="d">Liegt an einem davon annähernd Batteriespannung, sofort abziehen: Dann ist eine Ader falsch zugeordnet. Zum Schluss Pin 1 messen, einmal mit Zündung aus und einmal mit Zündung an, und beide Werte notieren.</p></li>
+        <li><p><b>Kabel abziehen, Pin 1 isolieren.</b></p><p class="d">Damit sind nur noch 4, 5, 6 und 14 offen.</p></li>
+        <li><p><b>Modul anschließen, Kabel noch nicht einstecken.</b></p><p class="d">Nur das Board „Logger“ und das Modul „Auto“. Das bisherige Kabel von GND zu GND abziehen. Die Masse läuft jetzt über eine 5-fach-Klemme: Pin 4, Pin 5 und je ein halbiertes Dupont-Kabel zum Logger und zum Modul. Die Adern der Dupont-Kabel sind sehr dünn: Ende doppelt falten und nach dem Klemmen kräftig ziehen.</p></li>
+        <li><p><b>Erst USB, dann das Auto.</b></p><p class="d">USB anstecken und im ESP-IDF-Fenster die Konsole öffnen:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger</b>
+<b>idf.py -p COM5 monitor</b></pre><p class="d">Dort muss sich der Golf-Logger melden, nicht der Simulator. Kommt nichts, am Board RST drücken. Erst dann den Stecker ins Auto. Zündung an, Motor aus. Zuerst nur zuhören:</p><pre><b>hoeren</b></pre></li>
+        <li><p><b>Freigeben und abfragen.</b></p><p class="d">„pids“ zeigt, was der Motor überhaupt hergibt. Diese Liste brauchen wir später. Deshalb vorher Strg+T und dann Strg+L drücken: Ab da schreibt die Konsole alles in eine Datei mit. Meldet „freigabe“ hier, dass es still ist, noch nicht weitermachen: Dann ist die Zündung aus oder ein Kontakt schlecht.</p><pre><b>freigabe</b>
+<b>pids</b>
+<b>werte</b>
+<b>fehler</b></pre></li>
+        <li><p><b>Motor starten, dann live.</b></p><p class="d">Stimmt die Drehzahl mit dem Tacho überein und ist die Kühlmitteltemperatur plausibel, ist das Ziel erreicht. Die Anzeige im Tacho bleibt bei vielen VW auf 90 °C stehen, auch wenn der echte Wert etwas abweicht. Verweigert „live“ die Arbeit, sind die 10 Minuten Freigabe um: Dann noch einmal „freigabe“ eingeben.</p><pre><b>live</b></pre></li>
+        <li><p><b>Aufhören.</b></p><p class="d">Eingabetaste und dann „stopp“, danach hört der Logger nur noch zu. Erst dann Motor aus, Stecker aus dem Auto, zuletzt USB ab.</p><pre><b>stopp</b></pre></li>
+      </ol></div>
+      <div class="block"><h3>Wenn es nicht klappt</h3>
+        <details><summary>„hoeren“ zeigt gar nichts</summary><p>Kabel abziehen. Stecker und Schraubklemmen prüfen, dann durchklingeln: Pin 6 muss an H liegen, Pin 14 an L. Nur bei falscher Zuordnung tauschen. Bei verwandten VW-Modellen meldet sich das Gateway bei eingeschalteter Zündung regelmäßig. Für deinen Golf ist das nicht bestätigt, Stille ist also ein Warnzeichen, aber kein Beweis.</p></details>
+        <details><summary>„hoeren“ zeigt sehr viele Nachrichten</summary><p>Das ist bei verwandten Modellen so gemessen und kein Fehler. Der Logger bestätigt beim Zuhören nichts, deshalb wiederholt das Gateway seine Nachricht sehr schnell.</p></details>
+        <details><summary>Nach „freigabe“ kommt keine Antwort</summary><p>Zündung an? Dann noch einmal den Schreibtischtest machen. Es gibt CAN-Module, die alles empfangen, aber vom Auto nicht gehört werden. Dann hilft nur ein anderes Modul.</p></details>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section class="stage" id="loeten" role="tabpanel" aria-labelledby="t-loeten" hidden><div class="wrap">
+  <div class="intro"><h2>Vom Kabelsalat zur Platine</h2>
+    <p class="lead">Erst dran, wenn im Auto echte Werte ankamen. Geh Schritt für Schritt durch: Die Zeichnung zeigt immer, was gerade eingelötet wird und was schon sitzt.</p></div>
+  <div class="cols board">
+    <div class="stephead" id="stephead"></div>
+    <figure class="fig"><div class="figbar">
+      <div class="seg" id="side"><button data-s="top">Von oben</button><button data-s="cu">Kupferseite</button></div>
+      <button class="btn quiet" id="big" aria-pressed="false">Vergrößern</button></div>
+      <div class="pan" id="pan" tabindex="0" role="group" aria-label="Zeichnung der Platine, verschiebbar"><svg id="f4" role="img" aria-label="Streifenplatine mit Bauteilen"></svg></div>
+      <figcaption id="f4cap"></figcaption>
+      <label class="small gap">Abstand der ESP32-Stiftreihen <select id="gap"></select></label></figure>
+    <div><div class="stepper" id="stepper"></div>
+      <div class="block"><h3>Alle Schritte</h3><ol class="toc" id="toc"></ol></div>
+    </div>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap small"><span>Golf-Logger, privates Projekt. Nachbau auf eigene Gefahr.</span><a href="https://github.com/maSchoeller/golf-logger">Quellcode auf GitHub</a></div></footer>
+<script src="js/parts.js"></script>
+<script src="js/platine-daten.js"></script>
+<script src="js/platine.js"></script>
+<script src="js/aufbau.js"></script>
+</body>
+</html>
