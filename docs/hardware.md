@@ -1,6 +1,6 @@
 # Hardware
 
-Stand der Bestellungen vom 21.11.2026. Ersetzt die Einkaufsliste und den Spannungswandler aus `konzept-v5.html`. Vor dem Aufbau mit den Teilen auf dem Tisch abgleichen.
+Stand der Bestellungen vom 21.11.2026. Ersetzt die Einkaufsliste aus `konzept-v5.html`. Vor dem Aufbau mit den Teilen auf dem Tisch abgleichen.
 
 ## Teile
 
