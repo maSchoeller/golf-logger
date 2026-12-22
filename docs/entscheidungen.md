@@ -29,7 +29,7 @@ Geltende technische Entscheidungen und Rahmenbedingungen. Weicht `konzept-v5.htm
 - **Warnungen während der Fahrt** laufen über die Live Activity. Lokale Mitteilungen erscheinen ohne CarPlay-Berechtigung nur auf dem iPhone.
 - **Gebaut wird die App auf dem Mac.** Unter Windows fehlt die Unterstützung für App Intents, damit ließe sich die Kachel nicht per Automation starten.
 - **Start der Live Activity:** Eine App im Hintergrund darf sie nicht einfach starten, auch nicht bei BLE-Verbindung. Geplant ist eine Kurzbefehle-Automation „CarPlay verbunden“, die einen `LiveActivityIntent` ausführt. Aktualisieren und Beenden geht aus dem Hintergrund.
-- **Firmware:** ESP-IDF v6.1.1 direkt (ohne PlatformIO), Treiber `esp_driver_twai`, später NimBLE. Die Protokoll-Logik ist reines C und wird auf dem PC getestet.
+- **Firmware:** ESP-IDF v6.1.1 direkt (ohne PlatformIO), Treiber `esp_driver_twai`, später NimBLE. Die Protokoll-Logik ist reines C und wird auf dem PC getestet. ESP-IDF liegt unter `C:\Program Files (self-installed)\apps\esp-idf` und wird über den Windows-Kurznamen aufgerufen, weil der Compiler keine Leerzeichen im Pfad verträgt.
 - **Backend:** Azure Container Apps (.NET), Blob Storage, PostgreSQL, Static Web Apps. Ob TimescaleDB verfügbar ist, vor dem Anlegen prüfen.
 
 ## Veröffentlichung

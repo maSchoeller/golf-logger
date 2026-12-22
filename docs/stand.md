@@ -2,7 +2,7 @@
 
 Stand: 22.12.2026
 
-Die Firmware für die ersten Werte ist geschrieben und ihre Logik am PC getestet. Mit ESP-IDF übersetzt oder auf einem ESP32 gelaufen ist sie noch nicht. Gelötet ist noch nichts.
+Die Firmware für die ersten Werte ist geschrieben und ihre Logik am PC getestet. Logger und Simulator bauen mit ESP-IDF v6.1.1, auf einem ESP32 gelaufen sind sie noch nicht. Gelötet ist noch nichts.
 
 - **M0 Mac und Konten:** Mac mini steht im Zimmer. Offen: SSH, Xcode mit kostenloser Apple-ID, danach CarPlay-Test mit einer Mini-App (erfundene Werte, ohne Dongle). Blockiert M1 nicht.
 - **M1 Erste Werte (jetzt):** (a) Selbsttest mit einem ESP32 und einem CAN-Modul, (b) Schreibtischtest mit dem zweiten ESP32 als nachgebautem Motorsteuergerät, (c) im Auto per USB am Laptop Drehzahl und Kühlmitteltemperatur lesen und die Liste der unterstützten PIDs sichern. Braucht weder Mac noch Apple-Account.
@@ -16,7 +16,7 @@ Der UI-Entwurf der iPhone-App ist als klickbarer Prototyp in [site/app.html](../
 
 ## Nächster Schritt
 
-1. ESP-IDF v6.1.1 auf dem Windows-PC installieren und die Firmware bauen ([firmware/README.md](../firmware/README.md)).
+1. Logger auf den vorhandenen ESP32 aufspielen und prüfen, ob er startet und `hilfe` und `status` beantwortet. Dafür reicht das USB-Kabel, es muss nichts verkabelt sein ([firmware/README.md](../firmware/README.md)).
 2. Zweiten ESP32-S3 und Dupont-Kabel abwarten (vom Nutzer bestellt am 22.12.2026).
 3. Selbsttest, dann Schreibtischtest nach der Seite [Aufbau](../site/aufbau.html).
 

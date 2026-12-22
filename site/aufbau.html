@@ -40,22 +40,21 @@
     <div>
       <div class="block"><h3>Kabel</h3><ul class="wires" data-for="f1"></ul></div>
       <div class="block"><h3>So gehst du vor</h3><ol class="steps" data-list="s1">
-        <li><p><b>ESP-IDF installieren.</b></p><p class="d">Das Werkzeug, das die Firmware übersetzt und aufspielt. Zu laden sind bis zu 1,8 GB. Danach liegt auf dem Desktop eine Verknüpfung, die ein fertig eingerichtetes Fenster öffnet. Alle Befehle mit „idf.py“ gehören dort hinein. Die zwei Zeilen hier kommen noch in ein normales PowerShell-Fenster. Findet es „eim“ nicht, ein neues Fenster öffnen.</p><pre><b>winget install Espressif.EIM-CLI</b>
-<b>eim install -i v6.1.1 --target esp32s3</b></pre></li>
+        <li><p><b>ESP-IDF installieren.</b></p><p class="d">Das Werkzeug, das die Firmware übersetzt und aufspielt. Zu laden sind bis zu 1,8 GB. Am Laptop ist das seit dem 22.12.2026 erledigt, dort weiter mit dem nächsten Punkt. Auf dem Desktop liegt eine Verknüpfung, die ein fertig eingerichtetes Fenster öffnet. Alle Befehle mit „idf.py“ gehören dort hinein. Für einen anderen PC stehen die Befehle in der <a href="https://github.com/maSchoeller/golf-logger/blob/main/firmware/README.md">Firmware-Anleitung</a>.</p></li>
         <li><p><b>Boards und Module beschriften.</b></p><p class="d">Klebeband auf beide ESP32: „Logger“ und „Simulator, nie ans Auto“. Ebenso auf beide CAN-Module: „Auto“ und „Werkbank“. Hier brauchst du Logger und „Auto“.</p></li>
         <li><p><b>Abschluss messen.</b></p><p class="d">Multimeter auf Ω, Spitzen an die zwei Schrauben, Modul ohne Strom. Notiere den Wert für beide Module. Steht bei einem schon etwa 120 Ω, nenn dieses „Werkbank“ und das andere „Auto“. Steht es bei beiden, lies vor dem Auto den Punkt „Beide Module zeigen 120 Ω“ weiter unten.</p></li>
         <li><p><b>Abschluss einschalten, falls er offen ist.</b></p><p class="d">Ein Dupont-Kabel mit beiden Enden auf die zwei einzelnen Stifte neben der Schraubklemme stecken. Danach nochmal messen: jetzt etwa 120 Ω. Ändert sich nichts, Kabel wieder abziehen und den 120-Ω-Widerstand zwischen H und L klemmen. Beides muss vor dem Auto wieder weg.</p></li>
         <li><p><b>Vier Kabel stecken.</b></p><p class="d">USB bleibt dabei ab. Es gilt immer der Aufdruck auf deinem Modul, nicht die Reihenfolge im Bild. TX geht zu TX und RX zu RX, hier wird nicht gekreuzt.</p></li>
-        <li><p><b>USB an den Laptop, Firmware aufspielen.</b></p><p class="d">Buchse mit der Beschriftung COM oder UART. Statt COM5 deinen Anschluss eintragen, er steht im Geräte-Manager unter „Anschlüsse“. Im ESP-IDF-Fenster vom Desktop:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger</b>
+        <li><p><b>USB an den Laptop, Firmware aufspielen.</b></p><p class="d">Buchse mit der Beschriftung COM oder UART. Statt COM7 deinen Anschluss eintragen: Geräte-Manager öffnen, „Anschlüsse“ aufklappen, Board anstecken. Richtig ist der Eintrag, der neu dazukommt. Einträge mit „Bluetooth“ sind es nie. Im ESP-IDF-Fenster vom Desktop:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger</b>
 <b>idf.py build</b>
-<b>idf.py -p COM5 flash monitor</b></pre></li>
+<b>idf.py -p COM7 flash monitor</b></pre></li>
         <li><p><b>Selbsttest starten.</b></p><p class="d">In der Konsole eintippen, die sich gerade geöffnet hat. Nie mit angeschlossenem Auto. So sieht ein Erfolg aus:</p><pre><b>selbsttest ja</b>
 Ich prüfe zuerst, ob wirklich niemand am Bus hängt ...
 Selbsttest bestanden: Die Nachricht ging durch das
 CAN-Modul und kam richtig zurück.</pre></li>
       </ol></div>
       <div class="block"><h3>Wenn es nicht klappt</h3>
-        <details><summary>Der Laptop findet das Board nicht</summary><p>Meist ist es ein reines Ladekabel. Nimm ein USB-Kabel, mit dem du schon Daten übertragen hast, oder die andere Buchse am Board.</p></details>
+        <details><summary>Der Laptop findet das Board nicht</summary><p>Meist ist es ein reines Ladekabel. Nimm ein USB-Kabel, mit dem du schon Daten übertragen hast, oder die andere Buchse am Board. Sie braucht keinen zusätzlichen Treiber.</p></details>
         <details><summary>Der Selbsttest meldet einen Fehler</summary><p>Zuerst TX und RX am Modul prüfen, dann 3V3 und GND. Dann ohne Strom den 120-Ω-Abschluss nachmessen. Zuletzt das zweite Modul probieren, auch das braucht für den Test den Abschluss: Klappt es damit, ist das erste defekt.</p></details>
         <details><summary>Beide Module zeigen 120 Ω</summary><p>Am Schreibtisch darf das so bleiben. Ans Auto darf keins davon: Dort sitzt der Abschluss schon. Löte vorher am Modul „Auto“ den kleinen Widerstand zwischen CANH und CANL aus. Miss nach, es ist der mit 120 Ω, nicht der mit 10 kΩ.</p></details>
         <details><summary>Darf ich das Modul an 5 V hängen?</summary><p>Nein, immer 3V3. Mit 5 V liegt am Eingang des ESP32 zu viel Spannung an.</p></details>
@@ -75,10 +74,10 @@ CAN-Modul und kam richtig zurück.</pre></li>
       <div class="block"><h3>So gehst du vor</h3><ol class="steps" data-list="s2">
         <li><p><b>Zweites Board genauso verkabeln.</b></p><p class="d">USB am Logger abziehen. Das zweite Board ohne USB verkabeln: gleiche vier Kabel, Modul „Werkbank“. Dann nur dieses Board per USB anstecken. Über die Verknüpfung ein zweites ESP-IDF-Fenster öffnen, das erste nimmt weiter Befehle für den Logger an:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\simulator</b>
 <b>idf.py build</b>
-<b>idf.py -p COM6 flash monitor</b></pre></li>
+<b>idf.py -p COM8 flash monitor</b></pre></li>
         <li><p><b>Module verbinden.</b></p><p class="d">Beide USB-Kabel abziehen. Zwei Stück Litze, etwa 10 cm, Enden 6 mm abisolieren und verdrillen. H an H, L an L festschrauben und kurz daran ziehen.</p></li>
         <li><p><b>Abschluss nur am Modul „Werkbank“.</b></p><p class="d">Am Modul „Auto“ die Brücke oder den losen Widerstand abnehmen. Am Modul „Werkbank“ die zwei Stifte mit einem Dupont-Kabel verbinden, falls du dort nicht schon 120 Ω gemessen hast. Hilft das nicht, den 120-Ω-Widerstand zusammen mit den Litzen an H und L festschrauben. Ohne Strom nachmessen: etwa 120 Ω.</p></li>
-        <li><p><b>Beide Boards an denselben Laptop.</b></p><p class="d">Erst jetzt wieder USB anstecken. So haben beide dieselbe Masse. Jedes Board hat sein eigenes Fenster und seinen eigenen COM-Anschluss. Ist die Konsole eines Boards zu, öffnest du sie in dessen Ordner ohne neues Aufspielen, zum Beispiel für den Logger:</p><pre><b>idf.py -p COM5 monitor</b></pre></li>
+        <li><p><b>Beide Boards an denselben Laptop.</b></p><p class="d">Erst jetzt wieder USB anstecken. So haben beide dieselbe Masse. Jedes Board hat sein eigenes Fenster und seinen eigenen COM-Anschluss. Ist die Konsole eines Boards zu, öffnest du sie in dessen Ordner ohne neues Aufspielen, zum Beispiel für den Logger:</p><pre><b>idf.py -p COM7 monitor</b></pre></li>
         <li><p><b>Werte abfragen.</b></p><p class="d">Im Fenster des Loggers. Nach „freigabe“ meldet er, dass es auf dem Bus still ist. Am Schreibtisch ist das normal, weil der Simulator nur antwortet. „live“ endet mit der Eingabetaste.</p><pre><b>freigabe</b>
 <b>werte</b>
 <b>live</b></pre></li>
@@ -111,7 +110,7 @@ CAN-Modul und kam richtig zurück.</pre></li>
         <li><p><b>Kabel abziehen, Pin 1 isolieren.</b></p><p class="d">Damit sind nur noch 4, 5, 6 und 14 offen.</p></li>
         <li><p><b>Modul anschließen, Kabel noch nicht einstecken.</b></p><p class="d">Nur das Board „Logger“ und das Modul „Auto“. Das bisherige Kabel von GND zu GND abziehen. Die Masse läuft jetzt über eine 5-fach-Klemme: Pin 4, Pin 5 und je ein halbiertes Dupont-Kabel zum Logger und zum Modul. Die Adern der Dupont-Kabel sind sehr dünn: Ende doppelt falten und nach dem Klemmen kräftig ziehen.</p></li>
         <li><p><b>Erst USB, dann das Auto.</b></p><p class="d">USB anstecken und im ESP-IDF-Fenster die Konsole öffnen:</p><pre><b>cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger</b>
-<b>idf.py -p COM5 monitor</b></pre><p class="d">Dort muss sich der Golf-Logger melden, nicht der Simulator. Kommt nichts, am Board RST drücken. Erst dann den Stecker ins Auto. Zündung an, Motor aus. Zuerst nur zuhören:</p><pre><b>hoeren</b></pre></li>
+<b>idf.py -p COM7 monitor</b></pre><p class="d">Dort muss sich der Golf-Logger melden, nicht der Simulator. Kommt nichts, am Board RST drücken. Erst dann den Stecker ins Auto. Zündung an, Motor aus. Zuerst nur zuhören:</p><pre><b>hoeren</b></pre></li>
         <li><p><b>Freigeben und abfragen.</b></p><p class="d">„pids“ zeigt, was der Motor überhaupt hergibt. Diese Liste brauchen wir später. Deshalb vorher Strg+T und dann Strg+L drücken: Ab da schreibt die Konsole alles in eine Datei mit. Meldet „freigabe“ hier, dass es still ist, noch nicht weitermachen: Dann ist die Zündung aus oder ein Kontakt schlecht.</p><pre><b>freigabe</b>
 <b>pids</b>
 <b>werte</b>

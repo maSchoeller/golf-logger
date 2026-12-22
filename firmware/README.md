@@ -11,18 +11,27 @@ Stufe M1: Werte aus dem Auto lesen, per USB am Laptop. Zwei Programme für zwei 
 
 Verkabelung und Reihenfolge stehen auf der Seite [Aufbau](../site/aufbau.html). Beide Boards sind gleich verdrahtet: GPIO4 an `CAN TX`, GPIO5 an `CAN RX`, Modul an 3V3 und GND.
 
-**Stand:** Die Logik ist auf dem PC getestet. Mit ESP-IDF gebaut und auf einem Board gelaufen ist noch nichts.
+**Stand (22.12.2026):** Die Logik ist auf dem PC getestet. Beide Programme bauen mit ESP-IDF v6.1.1 ohne Fehler und Compiler-Warnungen. Auf einem Board gelaufen ist noch nichts.
 
 ## 1. ESP-IDF installieren (einmalig)
 
-ESP-IDF ist die Entwicklungsumgebung des Chip-Herstellers. In PowerShell:
+ESP-IDF ist die Entwicklungsumgebung des Chip-Herstellers. Auf dem Laptop ist das erledigt, es liegt unter `C:\Program Files (self-installed)\apps\esp-idf`.
+
+Der Compiler verträgt keine Leerzeichen im Pfad. Deshalb verwenden Verknüpfung und Startskript den Windows-Kurznamen desselben Ordners (`C:\PR5769~1\apps\esp-idf`). Er ist auf jedem Rechner anders. Wird der Ordner umbenannt oder neu angelegt, kann er sich ändern, dann muss er dort nachgetragen werden.
+
+Auf einem anderen PC in PowerShell. Ohne die Pfadangaben landet alles direkt auf `C:\`:
 
 ```powershell
-winget install Espressif.EIM-CLI
-eim install -i v6.1.1 --target esp32s3
+$apps = 'C:\Program Files (self-installed)\apps'
+New-Item -ItemType Directory -Force "$apps\esp-idf"
+winget install Espressif.EIM-CLI --location "$apps\eim"
+$ziel = (New-Object -ComObject Scripting.FileSystemObject).GetFolder("$apps\esp-idf").ShortPath
+eim install -i v6.1.1 --target esp32s3 --do-not-track true -p $ziel --tool-install-folder-name "$ziel\tools" --tool-download-folder-name "$ziel\dist" --esp-idf-json-path "$ziel\tools" --activation-script-path-override "$ziel\tools"
 ```
 
-Zu laden sind höchstens etwa 1,8 GB, ausgepackt werden es mehrere GB. Danach liegt auf dem Desktop eine Verknüpfung, die eine PowerShell mit fertig eingerichtetem ESP-IDF öffnet. Alle `idf.py`-Befehle unten gehören in dieses Fenster. Fehlt die Verknüpfung, hilft `eim shell v6.1.1`.
+Dieser Weg ist noch nicht am Stück getestet: Auf dem Laptop wurde nachträglich umgezogen. Steht in `$ziel` noch ein Leerzeichen, sind Kurznamen auf dem Laufwerk abgeschaltet, dann hier stoppen. Findet PowerShell `eim` nicht, ein neues Fenster öffnen und die Zeilen mit `$apps` und `$ziel` wiederholen. Im aktuellen Ordner bleibt eine `eim_config.toml` liegen, die gelöscht werden kann.
+
+Zu laden sind höchstens etwa 1,8 GB, ausgepackt werden es mehrere GB. Danach liegt auf dem Desktop eine Verknüpfung, die eine PowerShell mit fertig eingerichtetem ESP-IDF öffnet. Alle `idf.py`-Befehle unten gehören in dieses Fenster. Fehlt die Verknüpfung, hilft auf dem Laptop `. 'C:\PR5769~1\apps\esp-idf\tools\Microsoft.v6.1.1.PowerShell_profile.ps1'`.
 
 ## 2. Bauen und aufspielen
 
@@ -31,10 +40,10 @@ Beim Aufspielen ist das Board **nicht** mit dem Auto verbunden.
 ```powershell
 cd C:\_Data\01_sourcecode\github\golf-logger\firmware\logger
 idf.py build
-idf.py -p COM5 flash monitor
+idf.py -p COM7 flash monitor
 ```
 
-`COM5` durch den eigenen Anschluss ersetzen, er steht im Geräte-Manager unter „Anschlüsse (COM & LPT)“. Für das zweite Board dasselbe in `firmware\simulator`.
+`COM7` durch den eigenen Anschluss ersetzen. Im Geräte-Manager unter „Anschlüsse (COM & LPT)“ ist es der Eintrag, der beim Anstecken neu dazukommt. Einträge mit „Bluetooth“ sind es nie. Für das zweite Board dasselbe in `firmware\simulator`.
 
 Das Board hat zwei USB-Buchsen. Die Konsole läuft auf beiden, nimm die mit der Aufschrift `COM` oder `UART`. `monitor` öffnet die Konsole. Beenden mit Strg+], oder das Fenster schließen. Strg+T, dann Strg+L schreibt die Ausgabe in eine Datei mit.
 
