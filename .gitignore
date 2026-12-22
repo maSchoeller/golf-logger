@@ -31,7 +31,9 @@ local.settings.json
 # Firmware (PlatformIO / ESP-IDF)
 .pio/
 sdkconfig.old
+/firmware/*/sdkconfig
 managed_components/
+/firmware/*/log.*.txt
 
 # iOS (Xcode-Projekt entsteht per XcodeGen)
 *.xcodeproj/

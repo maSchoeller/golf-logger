@@ -95,7 +95,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <div class="wrap">
 
 <header>
-  <div class="eyebrow">Konzept · OBD2-Datenlogger · Stand 11.11.2026 · Version 5</div>
+  <div class="eyebrow">Konzept · OBD2-Datenlogger · Stand 11.11.2026, überarbeitet 22.12.2026 · Version 5</div>
   <h1>Golf-Logger: eigener OBD2-Dongle, iPhone-App mit CarPlay und Azure-Auswertung</h1>
   <p class="lead">Ein selbstgebauter ESP32-Dongle im Fußraum liest während jeder Fahrt so viele Werte wie möglich aus dem Golf und funkt sie per Bluetooth an eine eigene iPhone-App. Die App zeigt die Werte live auf dem CarPlay-Display und lädt alles in einen Azure-Dienst hoch, der Verbrauch, Kosten und Zustand des Autos aufbereitet.</p>
   <div class="meta"><span>Fahrzeug: VW Golf Variant, 1.5 TSI ACT OPF, 96 kW / 130 PS, Schaltgetriebe, Bj. 2019 (Golf 7.5, MQB)</span><span>iPhone 17 Pro, CarPlay</span><span>Funkenflug #14</span></div>
@@ -106,8 +106,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="decisions">
     <div class="decision"><b>Eigene Hardware statt ELM327</b><span>ESP32-S3 direkt am CAN-Bus: schneller als ein Fertig-Adapter, loggt auch ohne iPhone, komplett selbst programmiert.</span></div>
     <div class="decision"><b>Native App in Swift</b><span>CarPlay, Live Activities und zuverlässiges Bluetooth im Hintergrund gibt es nur nativ. Entwickelt wird auf einem Mac mini, der ohne Bildschirm läuft und vom Windows-Rechner aus ferngesteuert wird.</span></div>
-    <div class="decision"><b>CarPlay in drei Stufen</b><span>Zuerst eine Live Activity, die ohne Sondergenehmigung auf CarPlay erscheint. Danach eine echte CarPlay-App, sobald Apple die Berechtigung erteilt.</span></div>
-    <div class="decision"><b>Apple Developer Program</b><span>Ca. 99 € im Jahr. Ohne den Account geht CarPlay nicht, auch nicht über die EU-Regeln.</span></div>
+    <div class="decision"><b>CarPlay in drei Stufen</b><span>Zuerst eine Live Activity, dann ein Widget. Beide erscheinen ohne Sondergenehmigung auf CarPlay. Eine echte CarPlay-App ist optional und braucht Apples Berechtigung.</span></div>
+    <div class="decision"><b>Kostenlos starten</b><span>Zuerst mit einer kostenlosen Apple-ID. Das Apple Developer Program (ca. 99 € im Jahr) ist nur für Push, TestFlight und die eigene CarPlay-App nötig. Entschieden wird nach dem Test im Auto.</span></div>
     <div class="decision"><b>Rohdaten speichern, in der Cloud decodieren</b><span>Neue Formeln und später gefundene VW-Werte lassen sich auch rückwirkend auf alte Fahrten anwenden.</span></div>
     <div class="decision"><b>Nur lesen, nie schreiben</b><span>Keine Codierung, keine Stellglieder, kein Löschen von Fehlercodes aus der Firmware heraus.</span></div>
   </div>
@@ -144,7 +144,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
       <text class="flow-s" x="715" y="130" text-anchor="middle">Decoder + Fahrten</text>
       <text class="flow-s" x="715" y="160" text-anchor="middle">PostgreSQL + TimescaleDB</text>
       <text class="flow-s" x="715" y="190" text-anchor="middle">Web-Dashboard (SWA)</text>
-      <text class="flow-s" x="715" y="220" text-anchor="middle">Push über APNs</text>
+      <text class="flow-s" x="715" y="220" text-anchor="middle">Push (optional)</text>
       <text class="flow-s" x="715" y="250" text-anchor="middle">MCP „Frag dein Auto“</text>
       <path class="flow-l" d="M140 82 H186" marker-end="url(#ar)"/>
       <text class="flow-lab" x="163" y="74" text-anchor="middle">OBD</text>
@@ -166,9 +166,9 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="tbl"><table>
     <thead><tr><th>Stufe</th><th>Was man im Auto sieht</th><th>Voraussetzung</th></tr></thead>
     <tbody>
-      <tr><td><b>1 · Live Activity</b></td><td>Eine kompakte Kachel mit 3–4 Live-Werten. Seit iOS 26 erscheint sie auf dem CarPlay-Dashboard und zusätzlich auf dem Sperrbildschirm und in der Dynamic Island.</td><td>Nur Apple Developer Program, keine Sondergenehmigung</td></tr>
+      <tr><td><b>1 · Live Activity</b></td><td>Eine kompakte Kachel mit 3–4 Live-Werten. Seit iOS 26 erscheint sie auf dem CarPlay-Dashboard und zusätzlich auf dem Sperrbildschirm und in der Dynamic Island.</td><td>Keine Sondergenehmigung. Kostenlose Apple-ID reicht voraussichtlich, Test im Auto steht aus.</td></tr>
       <tr><td><b>2 · CarPlay-Widget</b></td><td>Zusammenfassung der letzten Fahrt, Tankstand, Batterie, offene Fehlercodes. Aktualisiert sich nicht live.</td><td>Wie Stufe 1</td></tr>
-      <tr><td><b>3 · Eigene CarPlay-App</b></td><td>Ein vollwertiger Bordcomputer mit Wertetafeln, Fahrtenliste und Warnmeldungen, gebaut aus Apples CarPlay-Vorlagen</td><td>Driving-Task-Berechtigung von Apple, Antrag über das CarPlay-Kontaktformular</td></tr>
+      <tr><td><b>3 · Eigene CarPlay-App</b></td><td>Ein vollwertiger Bordcomputer mit Wertetafeln, Fahrtenliste und Warnmeldungen, gebaut aus Apples CarPlay-Vorlagen</td><td>Optional. Apple Developer Program und Driving-Task-Berechtigung, Antrag über das CarPlay-Kontaktformular</td></tr>
     </tbody>
   </table></div>
 
@@ -200,31 +200,33 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   </div>
   <p class="cp-caption cp-cap">Beispielwerte. CarPlay-Apps bestehen aus Apples Vorlagen (Wertetafel, Liste, Raster, Hinweis). Eigene Grafiken wie Rundinstrumente sind dort nicht erlaubt; die zeigt die iPhone-App.</p>
 
-  <div class="note"><b>Zur Berechtigung für Stufe 3:</b> Apple prüft jeden Antrag einzeln und veröffentlicht keine festen Kriterien. Fahrzeugdaten während der Fahrt passen zur Kategorie Driving Task, eine Zusage ist trotzdem nicht sicher. Deshalb bekommt die App die Stufen 1 und 2 zuerst. Sie funktionieren unabhängig von der Entscheidung. Der Antrag wird gleich zu Beginn gestellt, damit die Wartezeit parallel läuft.</div>
+  <div class="note"><b>Zur Berechtigung für Stufe 3:</b> Apple prüft jeden Antrag einzeln und veröffentlicht keine festen Kriterien. Fahrzeugdaten während der Fahrt passen zur Kategorie Driving Task, eine Zusage ist trotzdem nicht sicher. Deshalb bekommt die App die Stufen 1 und 2 zuerst. Sie funktionieren unabhängig von der Entscheidung. Ohne die Berechtigung zeigt iOS die App im Auto gar nicht an, auch wenn sie nur privat installiert ist. Der Antrag kommt erst infrage, wenn das Apple Developer Program abgeschlossen ist.</div>
+
+  <div class="note"><b>Start der Live Activity:</b> Eine App im Hintergrund darf eine Live Activity in der Regel nicht selbst starten, auch nicht bei einer Bluetooth-Verbindung. Geplant ist deshalb eine Automation in der Kurzbefehle-App: „CarPlay verbunden“ führt eine Aktion der App aus (<code>LiveActivityIntent</code>), die die Kachel startet. Danach darf die App sie aus dem Hintergrund aktualisieren und beenden. Ob das bei gesperrtem iPhone ohne Rückfrage klappt, zeigt der Test im Auto.</div>
   <p>Ob dein Golf CarPlay kabelgebunden oder kabellos anbietet, ist für die App egal. Beim Kabel lädt das iPhone nebenbei, was bei Bluetooth plus GPS plus Live-Anzeige angenehm ist.</p>
 </section>
 
 <section>
   <h2>Installation: EU-Regeln, Signatur und Apple-Account</h2>
-  <p>Kurze Antwort: Ohne den bezahlten Account geht es nicht, auch nicht über die EU-Regeln. Für dich ist das aber unkompliziert.</p>
+  <p>Kurze Antwort: Für den Anfang reicht eine kostenlose Apple-ID. Die eigene CarPlay-App (Stufe 3) geht nur mit bezahltem Account, auch die EU-Regeln ändern daran nichts.</p>
   <ul>
     <li><b>Jede App auf dem iPhone muss von Apple signiert sein.</b> Ein falsch oder gar nicht signiertes Programm startet iOS schlicht nicht, egal ob es nur für dich ist.</li>
     <li><b>Die EU-Regeln (DMA) erlauben alternative App-Marktplätze und Downloads von Websites.</b> Auch dort muss der Entwickler aber im Apple Developer Program sein und jede App von Apple beglaubigen lassen (Notarisierung). Für den Download direkt von einer Website stellt Apple zusätzlich Bedingungen, die ein Einzelentwickler nicht erfüllt.</li>
-    <li><b>Mit einer kostenlosen Apple-ID</b> lassen sich eigene Apps zwar für 7 Tage aufs iPhone bringen, zum Beispiel mit SideStore. Sonderfunktionen wie die CarPlay-Berechtigung bekommt man damit aber nicht, und alle 7 Tage muss man neu signieren.</li>
-    <li><b>Mit dem Apple Developer Program</b> (ca. 99 € im Jahr) verteilst du die App über <b>TestFlight</b> an dich selbst. Für interne Tester gibt es keine App-Store-Prüfung, ein Build läuft 90 Tage, und Updates kommen per Knopfdruck. In den App Store muss sie nie.</li>
+    <li><b>Mit einer kostenlosen Apple-ID (unser Start)</b> installiert Xcode die App direkt aufs eigene iPhone. Bluetooth im Hintergrund und der Datenaustausch zwischen App und Widget sind erlaubt. Nach 7 Tagen startet die App nicht mehr und muss neu installiert werden. Das soll der Mac mini alle paar Tage per WLAN erledigen, erprobt ist es noch nicht. Fahrten gehen dabei nicht verloren, weil die SD-Karte puffert. Nicht enthalten sind Push über APNs, TestFlight, iCloud, WeatherKit und die CarPlay-Berechtigung.</li>
+    <li><b>Mit dem Apple Developer Program</b> (optional, ca. 99 € im Jahr) verteilst du die App über <b>TestFlight</b> an dich selbst. Für interne Tester gibt es keine App-Store-Prüfung, ein Build läuft 90 Tage, und Updates kommen per Knopfdruck. In den App Store muss sie nie.</li>
   </ul>
 </section>
 
 <section>
   <h2>Entwicklung auf dem Mac mini</h2>
-  <p>Die App wird in Swift geschrieben (SwiftUI, CoreBluetooth, CarPlay, ActivityKit, WidgetKit). Gebaut wird auf einem <b>Mac mini M4 (16 GB / 256 GB)</b>, später ergänzt um eine vorhandene SSD. Er steht ohne Bildschirm neben der FRITZ!Box und wird vom Windows-Rechner aus ferngesteuert.</p>
+  <p>Die App wird in Swift geschrieben (SwiftUI, CoreBluetooth, CarPlay, ActivityKit, WidgetKit). Gebaut wird auf einem <b>Mac mini M6 (16 GB / 256 GB)</b>, später ergänzt um eine vorhandene SSD. Er steht ohne Bildschirm neben der FRITZ!Box und wird vom Windows-Rechner aus ferngesteuert.</p>
   <ol>
     <li><b>Alltag über SSH:</b> VS Code (Remote-SSH) und Claude Code laufen direkt auf dem Mac. Gebaut und getestet wird mit <code>xcodebuild</code>, ein Durchlauf dauert Sekunden statt Minuten.</li>
     <li><b>Aufs iPhone über das WLAN:</b> Das iPhone wird einmal per Kabel mit dem Mac gekoppelt. Danach installiert der Mac jede neue Version direkt, sobald das iPhone im Heimnetz ist.</li>
     <li><b>Oberfläche bei Bedarf:</b> Für den Xcode-Debugger und den CarPlay-Simulator gibt es eine Bildschirmfernsteuerung, entweder mit RustDesk (kostenlos) oder Jump Desktop. Ein HDMI-Dummy-Stecker sorgt ohne Monitor für eine scharfe Auflösung.</li>
     <li><b>Projektbeschreibung als Text:</b> Das Xcode-Projekt entsteht per XcodeGen aus einer <code>project.yml</code>. Claude Code kann Dateien und Erweiterungen so ohne Klicken in Xcode anlegen.</li>
     <li><b>Tests ohne Auto:</b> Die Logik (Decoder, Verbrauchsrechnung, Abfrageplan) bekommt Unit-Tests. Für Bluetooth gibt es einen Simulationsmodus, der aufgezeichnete Fahrten abspielt.</li>
-    <li><b>Feste Versionen:</b> Der Mac lädt stabile Stände mit fastlane zu TestFlight hoch, auf Wunsch auch als Build-Rechner für GitHub. Der App-Store-Connect-Schlüssel liegt nur auf dem Mac in dessen Schlüsselbund und wird nie im Chat angezeigt.</li>
+    <li><b>Feste Versionen:</b> Stabile Stände bekommen einen Git-Tag, den der Mac baut und installiert. Mit bezahltem Account kann er sie stattdessen mit fastlane zu TestFlight hochladen. Der dafür nötige App-Store-Connect-Schlüssel liegt dann nur auf dem Mac in dessen Schlüsselbund und wird nie im Chat angezeigt.</li>
     <li><b>Von unterwegs:</b> über das vorhandene WireGuard der FRITZ!Box.</li>
   </ol>
   <p class="note"><b>Einrichtung, einmal mit Monitor und Tastatur:</b> feste IP-Adresse im Heimnetz, entfernte Anmeldung (SSH) per Schlüssel, Bildschirmfreigabe, „nach Stromausfall automatisch starten“, Ruhezustand aus, Xcode mit Apple-ID. Die Festplattenverschlüsselung (FileVault) bleibt aus, damit der Mac nach einem Stromausfall ohne Eingriff wieder per SSH erreichbar ist.</p>
@@ -232,11 +234,11 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <h3>Bausteine der App</h3>
   <ul>
     <li><b>CoreBluetooth</b> mit Hintergrundmodus „bluetooth-central“ und State Restoration: Das iPhone verbindet sich beim Einsteigen selbst, auch wenn die App beendet ist.</li>
-    <li><b>Live Activity</b> startet automatisch mit der Verbindung zum Dongle und endet mit der Fahrt.</li>
-    <li><b>CarPlay-Szene</b> (Stufe 3) mit Wertetafel, Fahrtenliste und Hinweisen bei neuen Fehlercodes.</li>
+    <li><b>Live Activity</b> startet über die Kurzbefehle-Automation „CarPlay verbunden“, zeigt die Werte des Dongles und endet mit der Fahrt.</li>
+    <li><b>CarPlay-Szene</b> (Stufe 3, optional) mit Wertetafel, Fahrtenliste und Hinweisen bei neuen Fehlercodes.</li>
     <li><b>CoreLocation</b> für die GPS-Spur, <b>SwiftData</b> als lokale Warteschlange, Upload im Hintergrund.</li>
     <li><b>Bildschirme auf dem iPhone:</b> Live-Instrumente mit Rundanzeigen, Fahrten, Tankbuch, Fehlercodes in Klartext, Dongle-Status (Spannung, SD-Füllstand, Firmware), Firmware-Update für den Dongle per Bluetooth.</li>
-    <li><b>Push-Meldungen</b> aus Azure über APNs: schwache Batterie, Tankstopp erkannt, Auswertung der Fahrt fertig.</li>
+    <li><b>Lokale Mitteilungen</b>: schwache Batterie, Tankstopp erkannt, Auswertung der Fahrt fertig. Ergebnisse aus Azure holt die App selbst ab, sie können also verzögert ankommen. Mit bezahltem Account geht auch Push über APNs.</li>
   </ul>
 </section>
 
@@ -260,16 +262,16 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 <section>
   <h2>Hardware</h2>
-  <p>Hobby-Löten auf Lochraster. Fertige Module kommen auf Buchsenleisten, damit sich jedes Teil tauschen lässt. Die einzige feinere Lötarbeit ist das Entfernen eines Widerstands auf dem CAN-Modul.</p>
+  <p>Hobby-Löten auf einer Laborkarte mit Streifenraster. Maßgeblich für Teile und Verdrahtung ist <code>docs/hardware.md</code>. Fertige Module kommen auf Buchsenleisten, damit sich jedes Teil tauschen lässt. Die einzige feinere Lötarbeit ist das Entfernen eines Widerstands auf dem CAN-Modul.</p>
 
   <h3>Anschlüsse</h3>
   <div class="tbl"><table>
     <thead><tr><th>Von</th><th>Nach</th><th>Hinweis</th></tr></thead>
     <tbody>
-      <tr><td>OBD Pin 16 (Dauerplus 12 V)</td><td>Sicherung 1 A → Schottky-Diode 1N5819 → TVS-Diode P6KE24A gegen Masse → Elko 100 µF/35 V → Pololu VIN</td><td>Die Diode schützt gegen Verpolung, die TVS-Diode gegen Spannungsspitzen. Der Pololu verträgt bis 36 V, hat aber selbst keinen Verpolungsschutz.</td></tr>
+      <tr><td>OBD Pin 16 (Dauerplus 12 V)</td><td>Sicherung 1 A → Schottky-Diode 1N5819 → TVS-Diode P6KE24A gegen Masse → Elko 100 µF/50 V → Traco VIN</td><td>Die Diode schützt gegen Verpolung, die TVS-Diode gegen Spannungsspitzen. Der Traco TSR 1-2450 verträgt am Eingang 6,5–36 V.</td></tr>
       <tr><td>OBD Pin 4 + 5 (Masse)</td><td>GND gemeinsam</td><td>Beide Massepins nutzen</td></tr>
       <tr><td>OBD Pin 6 / 14 (CAN-High / -Low)</td><td>SN65HVD230 CANH / CANL</td><td>Kurz und verdrillt führen. Den 120-Ω-Abschlusswiderstand auf dem Modul auslöten, der Bus ist im Auto schon abgeschlossen.</td></tr>
-      <tr><td>Pololu 5 V</td><td>ESP32-S3 Pin 5V</td><td>Nicht gleichzeitig USB und Bordnetz anschließen, oder eine Schottky-Diode davorsetzen</td></tr>
+      <tr><td>Traco 5 V</td><td>ESP32-S3 Pin 5V</td><td>Nicht gleichzeitig USB und Bordnetz anschließen, oder eine Schottky-Diode davorsetzen</td></tr>
       <tr><td>SN65HVD230 CTX / CRX</td><td>GPIO 4 (TX) / GPIO 5 (RX)</td><td>TWAI-Controller des ESP32, Versorgung 3,3 V</td></tr>
       <tr><td>microSD (SPI)</td><td>CS 10 · MOSI 11 · SCK 12 · MISO 13</td><td>Modul an 5 V, falls es einen eigenen Regler hat</td></tr>
       <tr><td>MPU-6050 (I²C)</td><td>SDA 8 · SCL 9</td><td>Fest im Gehäuse verschrauben, Einbaulage einmal kalibrieren</td></tr>
@@ -281,6 +283,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="note warn"><b>Batterie und Bus schützen.</b> Die Firmware sendet Anfragen an den Bus nur, wenn der Motor läuft (Spannung über ca. 13 V) oder der Bus ohnehin aktiv ist; sonst könnten Steuergeräte aufwachen. Im Stand schläft der ESP32 und misst nur alle paar Minuten die Spannung. Unter 12,2 V geht er in den Langschlaf. Ziel für den Ruhestrom sind unter 5 mA, nachgemessen mit dem Multimeter.</div>
 
   <h3>Einkaufsliste</h3>
+  <p class="note"><b>Planungsstand vom 11.11.2026.</b> Die Teile sind inzwischen gekauft, zum Teil andere als hier: Traco TSR 1-2450 statt Pololu, Elko mit 50 V, Streifenraster statt Lochraster, größeres Gehäuse und ein Mac mini M6 statt M4. Die tatsächliche Teileliste steht in <code>docs/hardware.md</code>.</p>
   <p>Werkzeug, Litze und einen Teil der Kleinteile hast du schon. Die Preise sind Richtwerte aus der Recherche vom 11.11.2026, jeweils ohne Versand. Die Tabelle hier ist die Übersicht; geprüfte Links, aktuelle Preise und Lieferbarkeit stehen in der <a href="https://claude.ai/artifact/FcyWnGPDXzP2WtViQPeFBK">Golf-Logger Kaufliste</a>.</p>
   <div class="tbl"><table>
     <thead><tr><th>Teil</th><th>Zweck</th><th>Wo</th><th class="num">ca. €</th></tr></thead>
@@ -302,7 +305,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
   <div class="tbl"><table>
     <thead><tr><th>Dazu und optional</th><th>Wofür</th><th>Wo</th><th class="num">ca. €</th></tr></thead>
     <tbody>
-      <tr><td><b>Apple Developer Program</b></td><td>Signieren, TestFlight, CarPlay-Berechtigung, Push</td><td>developer.apple.com</td><td class="num">99 / Jahr</td></tr>
+      <tr><td><b>Apple Developer Program</b> (optional)</td><td>TestFlight, CarPlay-Berechtigung, Push, keine 7-Tage-Grenze</td><td>developer.apple.com</td><td class="num">99 / Jahr</td></tr>
       <tr><td><b>Mac mini M4, 16 GB / 256 GB</b> (neu als Restbestand oder gebraucht mit Rechnung)</td><td>Entwicklungsrechner ohne Bildschirm</td><td>Preisvergleich (geizhals, billiger.de), Kleinanzeigen</td><td class="num">910–950</td></tr>
       <tr><td><b>Externe SSD</b>: vorhandene SSD nutzen, bei Bedarf mit USB-C-Gehäuse</td><td>Projekte, Build-Zwischenstände, Simulatoren</td><td>vorhanden</td><td class="num">0</td></tr>
       <tr><td><b>HDMI-Dummy-Stecker (4K)</b></td><td>Saubere Auflösung bei der Fernsteuerung ohne Monitor</td><td>Amazon</td><td class="num">8–12</td></tr>
@@ -333,7 +336,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <tbody>
       <tr><td>Ingest-API</td><td>Container App (.NET Minimal API), Anmeldung der App über Entra ID</td><td>Nimmt Fahrtblöcke an, prüft sie und legt sie als Rohdaten ab</td><td class="num">0–3</td></tr>
       <tr><td>Rohdatenarchiv</td><td>Blob Storage</td><td>Alles roh und komprimiert für immer, Grundlage für jedes spätere Neu-Decodieren</td><td class="num">&lt; 1</td></tr>
-      <tr><td>Decoder und Fahrten</td><td>Container Apps Job</td><td>Rohbytes in Werte umrechnen, Fahrten zusammenfassen, Tankstopps und Auffälligkeiten erkennen, Push über APNs auslösen</td><td class="num">0–2</td></tr>
+      <tr><td>Decoder und Fahrten</td><td>Container Apps Job</td><td>Rohbytes in Werte umrechnen, Fahrten zusammenfassen, Tankstopps und Auffälligkeiten erkennen; optional Push über APNs auslösen</td><td class="num">0–2</td></tr>
       <tr><td>Zeitreihen-Datenbank</td><td>PostgreSQL Flexible Server B1ms mit TimescaleDB-Erweiterung</td><td>Messwerte, Fahrten, Tankbuch, Wartung</td><td class="num">15–20</td></tr>
       <tr><td>Web-Dashboard</td><td>Static Web Apps Free mit Entra-Anmeldung</td><td>Große Auswertungen am PC: Diagramme, Karte (Leaflet mit OpenStreetMap), Jahresrückblick</td><td class="num">0</td></tr>
       <tr><td>„Frag dein Auto“</td><td>MCP-Server als Container App</td><td>Claude kann Fahrten, Verbrauch und Kosten direkt abfragen</td><td class="num">0–2</td></tr>
@@ -350,11 +353,11 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <tbody>
       <tr><td>Momentan- und Fahrtverbrauch</td><td>Kraftstoffmenge aus Luftmasse ÷ (14,7 × Lambda) ÷ 0,745 kg/l; gegen Tankfüllungen kalibriert</td><td>CarPlay, Live Activity, App</td></tr>
       <tr><td>Temperaturen, Batterie, ACT-Status</td><td>Live-Werte vom Dongle</td><td>CarPlay, App</td></tr>
-      <tr><td>Fehlercodes in Klartext</td><td>Code, Umgebungsdaten zum Fehlerzeitpunkt, Einordnung, Dringlichkeit</td><td>CarPlay-Hinweis, App, Push</td></tr>
+      <tr><td>Fehlercodes in Klartext</td><td>Code, Umgebungsdaten zum Fehlerzeitpunkt, Einordnung, Dringlichkeit</td><td>App, Mitteilung; CarPlay-Hinweis nur mit Stufe 3</td></tr>
       <tr><td>TÜV-Vorcheck</td><td>Alle Bereitschaftstests durch? Fehlerspeicher kürzlich gelöscht?</td><td>App</td></tr>
       <tr><td>Automatisches Tankbuch</td><td>Tankinhalt springt, GPS-Ort ergibt die Tankstelle, Tankerkönig liefert den Preis zum Zeitpunkt</td><td>App, Dashboard</td></tr>
       <tr><td>Kosten pro km</td><td>Kraftstoff, Wartung, Versicherung, Steuer, Wertverlust</td><td>Dashboard</td></tr>
-      <tr><td>Batterie-Prognose</td><td>Tiefster Spannungseinbruch beim Anlassen und Ruhespannung über Wochen, bezogen auf die Temperatur</td><td>App, Push</td></tr>
+      <tr><td>Batterie-Prognose</td><td>Tiefster Spannungseinbruch beim Anlassen und Ruhespannung über Wochen, bezogen auf die Temperatur</td><td>App, Mitteilung</td></tr>
       <tr><td>Fahrstil und Kurzstrecken</td><td>Harte Brems- und Beschleunigungsvorgänge aus der IMU, Anteil der Kaltstarts unter 5 km</td><td>App, Dashboard</td></tr>
       <tr><td>ACT-Anteil und Ottopartikelfilter</td><td>Anteil der Fahrt auf zwei Zylindern; Filterbeladung, Regenerationen, Hinweis bei vielen Kurzstrecken</td><td>App, Dashboard</td></tr>
       <tr><td>Motorzustand</td><td>Driften der Langzeit-Gemischkorrektur (Falschluft), Aufwärmkurve (Thermostat), Klopfregelung</td><td>Dashboard</td></tr>
@@ -366,12 +369,12 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 <section>
   <h2>Meilensteine</h2>
   <div class="milestones">
-    <div class="ms"><b>M0 · Mac und Konten</b><p>Mac mini einrichten (SSH, Fernsteuerung, SSD, WireGuard). Apple Developer Program abschließen, CarPlay-Berechtigung (Driving Task) beantragen. Eine leere App landet über das WLAN auf dem iPhone.</p></div>
-    <div class="ms"><b>M1 · Erste Werte</b><p>Hardware auf Lochraster aufbauen, im Auto per USB am Laptop Drehzahl und Kühlmitteltemperatur lesen. Die Liste der unterstützten PIDs aus dem Golf sichern.</p></div>
+    <div class="ms"><b>M0 · Mac und Konten</b><p>Mac mini einrichten (SSH, Fernsteuerung, SSD, WireGuard). Xcode mit kostenloser Apple-ID anmelden. Eine Mini-App mit erfundenen Werten landet über das WLAN auf dem iPhone und klärt im Auto drei Fragen: Erscheint die Live Activity auf CarPlay, startet die Automation sie zuverlässig, und klappt die Neuinstallation vor Ablauf der 7 Tage? Danach fällt die Entscheidung über das Apple Developer Program.</p></div>
+    <div class="ms"><b>M1 · Erste Werte</b><p>Hardware auf der Laborkarte aufbauen, im Auto per USB am Laptop Drehzahl und Kühlmitteltemperatur lesen. Die Liste der unterstützten PIDs aus dem Golf sichern.</p></div>
     <div class="ms"><b>M2 · Eigenständiger Logger</b><p>Abfrageplan, SD-Logging, Schlafmodus, Spannungsschutz. Ruhestrom messen. Eine Woche lang ohne Handy mitloggen.</p></div>
     <div class="ms"><b>M3 · iPhone und Live Activity</b><p>Automatische Bluetooth-Verbindung im Hintergrund, Live-Instrumente in der App, Live Activity auf dem CarPlay-Dashboard, Fahrten vom Dongle abholen.</p></div>
     <div class="ms"><b>M4 · Cloud</b><p>Ingest-API, Rohdatenarchiv, Decoder, Datenbank; Verbrauch, Fehlercodes, Bereitschaftstests.</p></div>
-    <div class="ms"><b>M5 · CarPlay-App und Alltag</b><p>CarPlay-Bordcomputer (sobald die Berechtigung da ist), Widgets, Tankbuch, Kosten, Batterie-Prognose, Push.</p></div>
+    <div class="ms"><b>M5 · Alltag</b><p>Widgets, Tankbuch, Kosten, Batterie-Prognose, lokale Mitteilungen. Optional mit bezahltem Account: CarPlay-Bordcomputer und Push.</p></div>
     <div class="ms"><b>M6 · VW-Tiefe und KI</b><p>VW-spezifische Kennungen (ACT, Partikelfilter, Öl) ergänzen und Altdaten neu decodieren; Web-Dashboard, MCP-Server, Routenvergleich, Jahresrückblick.</p></div>
   </div>
 </section>
@@ -382,7 +385,8 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
     <li><b>Nur lesen.</b> Die Firmware kennt nur lesende Dienste (Mode 01/03/07/09, UDS 0x22 und 0x19). Schreibende Dienste sind im Code gesperrt.</li>
     <li><b>Bus nicht wecken.</b> Keine Anfragen bei abgestelltem Auto, Langschlaf bei niedriger Spannung.</li>
     <li><b>Ablenkung.</b> CarPlay zeigt nur Werte und kurze Hinweise; alles Weitere gibt es nur im Stand. Das verlangt Apple ohnehin.</li>
-    <li><b>CarPlay-Berechtigung.</b> Apple kann ablehnen. Dann bleiben die Live Activity und die Widgets.</li>
+    <li><b>CarPlay-Berechtigung.</b> Ohne bezahlten Account oder bei einer Ablehnung bleiben die Live Activity und die Widgets.</li>
+    <li><b>7-Tage-Grenze.</b> Schlägt die Neuinstallation fehl, startet die App nicht mehr, bis sie neu installiert ist. Der Dongle zeichnet weiter auf.</li>
     <li><b>Mac mini.</b> Die 256 GB intern reichen für den Anfang; wird es eng, kommt eine vorhandene SSD per USB-C dazu. Nach Stromausfall prüfen, ob der Mac wieder per SSH erreichbar ist.</li>
     <li><b>Hitze.</b> High-Endurance-Karte verwenden, Gehäuse mit Lüftungsschlitzen, kein Akku im Dongle.</li>
     <li><b>Daten.</b> Fahrten mit Ort sind persönliche Bewegungsdaten. Sie liegen nur im eigenen Azure-Konto, die Anmeldung läuft über Entra ID, und es werden keine Daten an Dritte weitergegeben.</li>
@@ -398,7 +402,7 @@ a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
 <section class="sources">
   <h3>Quellen der Recherche</h3>
-  <p><a href="https://developer.apple.com/documentation/carplay/requesting-carplay-entitlements">Apple: CarPlay-Berechtigung beantragen</a> · <a href="https://developer.apple.com/carplay/documentation/CarPlay-App-Programming-Guide.pdf">Apple: CarPlay App Programming Guide</a> · <a href="https://9to5mac.com/2025/08/11/carplay-in-ios-26-heres-everything-new-coming/">9to5Mac: CarPlay in iOS 26</a> · <a href="https://www.macstories.net/stories/carplay-in-ios-26-the-macstories-review/">MacStories: CarPlay in iOS 26</a> · <a href="https://developer.apple.com/security/complying-with-the-dma.pdf">Apple: DMA und Notarisierung</a> · <a href="https://techcrunch.com/2024/03/12/apple-to-allow-web-distribution-for-ios-apps-in-latest-dma-tweaks/">TechCrunch: Web Distribution in der EU</a> · <a href="https://www.berrybase.de/pololu-5v-1a-step-down-spannungsregler-d24v10f5">Berrybase: Pololu D24V10F5</a> · <a href="https://www.berrybase.de/sn65hvd230-can-board">Berrybase: SN65HVD230 CAN Board</a> · <a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/303283">ADAC: Golf Variant 1.5 TSI OPF ACT</a> · <a href="https://www.vag-coding.net/tutorials-information/vcds-what-is-sfd-protection/">vag-coding.net: SFD</a> · <a href="https://kfz-dietrich.com/blog/uds-service-0x22-readdata-werkstatt/">kfz-dietrich: UDS 0x22</a> · <a href="https://www.bytebase.com/dbcost/azure-flexible/instance/B1ms/">Bytebase: Preis B1ms</a></p>
+  <p><a href="https://developer.apple.com/documentation/CarPlay/preparing-your-ios-app-for-carplay-development">Apple: CarPlay-Berechtigung beantragen</a> · <a href="https://developer.apple.com/support/compare-memberships/">Apple: Grenzen des kostenlosen Accounts</a> · <a href="https://developer.apple.com/help/account/reference/supported-capabilities-ios/">Apple: Fähigkeiten je Account</a> · <a href="https://developer.apple.com/documentation/activitykit/displaying-live-data-with-live-activities">Apple: Live Activities</a> · <a href="https://developer.apple.com/documentation/appintents/liveactivityintent">Apple: LiveActivityIntent</a> · <a href="https://developer.apple.com/videos/play/wwdc2025/216/">Apple: Widgets und Live Activities in CarPlay (WWDC25)</a> · <a href="https://developer.apple.com/carplay/documentation/CarPlay-App-Programming-Guide.pdf">Apple: CarPlay App Programming Guide</a> · <a href="https://9to5mac.com/2025/08/11/carplay-in-ios-26-heres-everything-new-coming/">9to5Mac: CarPlay in iOS 26</a> · <a href="https://www.macstories.net/stories/carplay-in-ios-26-the-macstories-review/">MacStories: CarPlay in iOS 26</a> · <a href="https://developer.apple.com/security/complying-with-the-dma.pdf">Apple: DMA und Notarisierung</a> · <a href="https://techcrunch.com/2024/03/12/apple-to-allow-web-distribution-for-ios-apps-in-latest-dma-tweaks/">TechCrunch: Web Distribution in der EU</a> · <a href="https://www.berrybase.de/pololu-5v-1a-step-down-spannungsregler-d24v10f5">Berrybase: Pololu D24V10F5</a> · <a href="https://www.berrybase.de/sn65hvd230-can-board">Berrybase: SN65HVD230 CAN Board</a> · <a href="https://www.adac.de/rund-ums-fahrzeug/autokatalog/marken-modelle/vw/golf/vii-facelift/303283">ADAC: Golf Variant 1.5 TSI OPF ACT</a> · <a href="https://www.vag-coding.net/tutorials-information/vcds-what-is-sfd-protection/">vag-coding.net: SFD</a> · <a href="https://kfz-dietrich.com/blog/uds-service-0x22-readdata-werkstatt/">kfz-dietrich: UDS 0x22</a> · <a href="https://www.bytebase.com/dbcost/azure-flexible/instance/B1ms/">Bytebase: Preis B1ms</a></p>
 </section>
 
 </div>

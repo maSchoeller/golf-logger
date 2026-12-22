@@ -1,0 +1,1614 @@
+{
+  "version": 1,
+  "name": "Golf-Logger Dongle, Streifenrasterplatine",
+  "board": {
+    "strips": 36,
+    "holes": 26,
+    "pitchMm": 2.54,
+    "widthMm": 66,
+    "lengthMm": 91.4,
+    "stripDirection": "Die Kupferstreifen laufen entlang der kurzen Seite des fertigen Stücks (Loch 1 bis 26, 66 mm). Auf der großen Karte können sie entlang der langen Seite laufen.",
+    "origin": "Blick von oben auf die Bauteilseite: Streifen 1, Loch 1 ist links oben. Streifen zählen nach unten, Löcher nach rechts.",
+    "copperSideHint": "Von unten, über die lange Kante gewendet, gilt: Loch von unten = 27 minus Loch von oben. Die Streifennummer bleibt gleich.",
+    "measuringHint": "Gemessen wird auf der Kupferseite an den Lötstellen. Bei getrennten Streifen (15 bis 35) ist ohne weitere Angabe das Stück mit der farbigen Leitung im Plan gemeint, bei Streifen 16 und 35 also Loch 1 bis 16.",
+    "coordinateHint": "Bei body sind die Werte in Rasterschritten angegeben, ganze Zahlen liegen auf Lochmitte.",
+    "corners": "Für die Gehäusesäulen sind in den Ecken je 2 x 2 Löcher frei. Ausnahme: rechts unten bleibt bei 25,4 mm Reihenabstand nur Loch 26 frei, bei 27,9 mm nichts."
+  },
+  "mountingHoles": [
+    {
+      "strip": 5,
+      "hole": 2,
+      "drillMm": 3.2,
+      "screw": "M3"
+    },
+    {
+      "strip": 5,
+      "hole": 25,
+      "drillMm": 3.2,
+      "screw": "M3"
+    },
+    {
+      "strip": 24,
+      "hole": 2,
+      "drillMm": 3.2,
+      "screw": "M3"
+    }
+  ],
+  "mountingHint": "An diesen drei Stellen liegen nur unbenutzte Streifen oder Masse. Rechts unten ist kein Platz für eine Schraube, dort stützt ein Stück Schaumstoff unter der Platine die USB-Seite.",
+  "rowSpacingVariants": [
+    {
+      "pitches": 9,
+      "mm": 22.86,
+      "j3Hole": 24,
+      "label": "Originalboard, so gezeichnet"
+    },
+    {
+      "pitches": 10,
+      "mm": 25.4,
+      "j3Hole": 25,
+      "label": "viele Nachbauten, nach dem Foto vermutlich auch das vorhandene Board (nur geschätzt)"
+    },
+    {
+      "pitches": 11,
+      "mm": 27.94,
+      "j3Hole": 26,
+      "label": "breite Nachbauten"
+    }
+  ],
+  "rowSpacingHint": "Vor dem Löten messen. Nur die rechte ESP32-Buchsenleiste (J3) wandert, alle Brücken und Trennstellen bleiben gleich.",
+  "components": [
+    {
+      "id": "ESP32",
+      "label": "ESP32-S3-DevKitC-1 auf zwei Buchsenleisten (je 22 polig)",
+      "kind": "module",
+      "mount": "plugged",
+      "heightMm": 20,
+      "body": {
+        "stripFrom": 12.4,
+        "holeFrom": 14.5,
+        "stripTo": 37.8,
+        "holeTo": 24.5
+      },
+      "mayOverhang": "strip-end",
+      "note": "Antenne zeigt zu Streifen 1, die USB-Buchsen ragen bei Streifen 36 etwa 3 mm über den Rand. Nicht beschriftete Stifte bleiben unverdrahtet, einige davon führen trotzdem Masse oder 3,3 V.",
+      "pins": [
+        {
+          "name": "3V3_1",
+          "row": "J1",
+          "number": 1,
+          "strip": 15,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "3V3_2",
+          "row": "J1",
+          "number": 2,
+          "strip": 16,
+          "hole": 15,
+          "net": "3V3"
+        },
+        {
+          "name": "RST",
+          "row": "J1",
+          "number": 3,
+          "strip": 17,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO4",
+          "row": "J1",
+          "number": 4,
+          "strip": 18,
+          "hole": 15,
+          "net": "CAN_TX"
+        },
+        {
+          "name": "GPIO5",
+          "row": "J1",
+          "number": 5,
+          "strip": 19,
+          "hole": 15,
+          "net": "CAN_RX"
+        },
+        {
+          "name": "GPIO6",
+          "row": "J1",
+          "number": 6,
+          "strip": 20,
+          "hole": 15,
+          "net": "MPU_INT"
+        },
+        {
+          "name": "GPIO7",
+          "row": "J1",
+          "number": 7,
+          "strip": 21,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO15",
+          "row": "J1",
+          "number": 8,
+          "strip": 22,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO16",
+          "row": "J1",
+          "number": 9,
+          "strip": 23,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO17",
+          "row": "J1",
+          "number": 10,
+          "strip": 24,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO18",
+          "row": "J1",
+          "number": 11,
+          "strip": 25,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO8",
+          "row": "J1",
+          "number": 12,
+          "strip": 26,
+          "hole": 15,
+          "net": "I2C_SDA"
+        },
+        {
+          "name": "GPIO3",
+          "row": "J1",
+          "number": 13,
+          "strip": 27,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO46",
+          "row": "J1",
+          "number": 14,
+          "strip": 28,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "GPIO9",
+          "row": "J1",
+          "number": 15,
+          "strip": 29,
+          "hole": 15,
+          "net": "I2C_SCL"
+        },
+        {
+          "name": "GPIO10",
+          "row": "J1",
+          "number": 16,
+          "strip": 30,
+          "hole": 15,
+          "net": "SD_CS"
+        },
+        {
+          "name": "GPIO11",
+          "row": "J1",
+          "number": 17,
+          "strip": 31,
+          "hole": 15,
+          "net": "SD_MOSI"
+        },
+        {
+          "name": "GPIO12",
+          "row": "J1",
+          "number": 18,
+          "strip": 32,
+          "hole": 15,
+          "net": "SD_SCK"
+        },
+        {
+          "name": "GPIO13",
+          "row": "J1",
+          "number": 19,
+          "strip": 33,
+          "hole": 15,
+          "net": "SD_MISO"
+        },
+        {
+          "name": "GPIO14",
+          "row": "J1",
+          "number": 20,
+          "strip": 34,
+          "hole": 15,
+          "net": null
+        },
+        {
+          "name": "5V",
+          "row": "J1",
+          "number": 21,
+          "strip": 35,
+          "hole": 15,
+          "net": "5V_ESP"
+        },
+        {
+          "name": "GND_1",
+          "row": "J1",
+          "number": 22,
+          "strip": 36,
+          "hole": 15,
+          "net": "GND"
+        },
+        {
+          "name": "GND_2",
+          "row": "J3",
+          "number": 1,
+          "strip": 15,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "TX",
+          "row": "J3",
+          "number": 2,
+          "strip": 16,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "RX",
+          "row": "J3",
+          "number": 3,
+          "strip": 17,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO1",
+          "row": "J3",
+          "number": 4,
+          "strip": 18,
+          "hole": 24,
+          "net": "ADC_BATT"
+        },
+        {
+          "name": "GPIO2",
+          "row": "J3",
+          "number": 5,
+          "strip": 19,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO42",
+          "row": "J3",
+          "number": 6,
+          "strip": 20,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO41",
+          "row": "J3",
+          "number": 7,
+          "strip": 21,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO40",
+          "row": "J3",
+          "number": 8,
+          "strip": 22,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO39",
+          "row": "J3",
+          "number": 9,
+          "strip": 23,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO38",
+          "row": "J3",
+          "number": 10,
+          "strip": 24,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO37",
+          "row": "J3",
+          "number": 11,
+          "strip": 25,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO36",
+          "row": "J3",
+          "number": 12,
+          "strip": 26,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO35",
+          "row": "J3",
+          "number": 13,
+          "strip": 27,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO0",
+          "row": "J3",
+          "number": 14,
+          "strip": 28,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO45",
+          "row": "J3",
+          "number": 15,
+          "strip": 29,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO48",
+          "row": "J3",
+          "number": 16,
+          "strip": 30,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO47",
+          "row": "J3",
+          "number": 17,
+          "strip": 31,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO21",
+          "row": "J3",
+          "number": 18,
+          "strip": 32,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO20",
+          "row": "J3",
+          "number": 19,
+          "strip": 33,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GPIO19",
+          "row": "J3",
+          "number": 20,
+          "strip": 34,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GND_3",
+          "row": "J3",
+          "number": 21,
+          "strip": 35,
+          "hole": 24,
+          "net": null
+        },
+        {
+          "name": "GND_4",
+          "row": "J3",
+          "number": 22,
+          "strip": 36,
+          "hole": 24,
+          "net": "GND"
+        }
+      ],
+      "marks": [
+        {
+          "type": "antenna",
+          "strip": 13,
+          "hole": 19,
+          "text": "Antenne"
+        },
+        {
+          "type": "usb",
+          "strip": 37,
+          "hole": 19,
+          "text": "USB"
+        }
+      ]
+    },
+    {
+      "id": "J_IN",
+      "label": "Eingang vom OBD-Kabel, 12 V kommt schon abgesichert an",
+      "kind": "terminal",
+      "mount": "flat",
+      "heightMm": 10,
+      "body": {
+        "stripFrom": 0,
+        "holeFrom": 4.5,
+        "stripTo": 4,
+        "holeTo": 8
+      },
+      "mayOverhang": "strip-start",
+      "note": "Schraubklemme im Raster 5,08 mm, Kabelöffnungen zu Loch 1. Sie ist gut 10 mm breit und steht bei Streifen 1 etwa 1 mm über. Wird es im Gehäuse zu eng, die beiden Kabel ohne Klemme direkt einlöten.",
+      "pins": [
+        {
+          "name": "GND",
+          "strip": 1,
+          "hole": 6,
+          "net": "GND",
+          "label": "Masse"
+        },
+        {
+          "name": "+12V",
+          "strip": 3,
+          "hole": 6,
+          "net": "12V_IN",
+          "label": "+12 V"
+        }
+      ],
+      "marks": [
+        {
+          "type": "plus",
+          "strip": 3,
+          "hole": 6,
+          "text": "+"
+        },
+        {
+          "type": "minus",
+          "strip": 1,
+          "hole": 6,
+          "text": "-"
+        }
+      ]
+    },
+    {
+      "id": "D1",
+      "label": "1N5819, Verpolungsschutz",
+      "kind": "diode",
+      "mount": "flat",
+      "heightMm": 3,
+      "body": {
+        "stripFrom": 3.9,
+        "holeFrom": 8.5,
+        "stripTo": 6.1,
+        "holeTo": 9.5
+      },
+      "pins": [
+        {
+          "name": "A",
+          "strip": 3,
+          "hole": 9,
+          "net": "12V_IN",
+          "label": "Anode"
+        },
+        {
+          "name": "K",
+          "strip": 7,
+          "hole": 9,
+          "net": "12V_PROT",
+          "label": "Kathode, Ring"
+        }
+      ],
+      "marks": [
+        {
+          "type": "band",
+          "strip": 7,
+          "hole": 9,
+          "pin": "K",
+          "text": "Ring"
+        }
+      ]
+    },
+    {
+      "id": "D2",
+      "label": "P6KE24A, Schutz gegen Spannungsspitzen",
+      "kind": "diode",
+      "mount": "flat",
+      "heightMm": 4,
+      "body": {
+        "stripFrom": 2.2,
+        "holeFrom": 11.3,
+        "stripTo": 5.8,
+        "holeTo": 12.7
+      },
+      "pins": [
+        {
+          "name": "K",
+          "strip": 7,
+          "hole": 12,
+          "net": "12V_PROT",
+          "label": "Kathode, Ring"
+        },
+        {
+          "name": "A",
+          "strip": 1,
+          "hole": 12,
+          "net": "GND",
+          "label": "Anode"
+        }
+      ],
+      "marks": [
+        {
+          "type": "band",
+          "strip": 7,
+          "hole": 12,
+          "pin": "K",
+          "text": "Ring"
+        }
+      ]
+    },
+    {
+      "id": "C1",
+      "label": "Elko 100 µF / 50 V",
+      "kind": "electrolytic",
+      "mount": "flat",
+      "heightMm": 13,
+      "shape": "round",
+      "body": {
+        "stripFrom": 5.5,
+        "holeFrom": 15.5,
+        "stripTo": 9.5,
+        "holeTo": 19.5
+      },
+      "pins": [
+        {
+          "name": "+",
+          "strip": 7,
+          "hole": 17,
+          "net": "12V_PROT",
+          "label": "Plus, langes Bein"
+        },
+        {
+          "name": "-",
+          "strip": 8,
+          "hole": 18,
+          "net": "GND",
+          "label": "Minus, Streifen am Gehäuse"
+        }
+      ],
+      "marks": [
+        {
+          "type": "minus",
+          "strip": 8,
+          "hole": 18,
+          "pin": "-",
+          "text": "Minusstreifen"
+        }
+      ]
+    },
+    {
+      "id": "U1",
+      "label": "Traco TSR 1-2450, macht 5 V",
+      "kind": "converter",
+      "mount": "flat",
+      "heightMm": 11,
+      "body": {
+        "stripFrom": 5.7,
+        "holeFrom": 19.8,
+        "stripTo": 10.3,
+        "holeTo": 24
+      },
+      "note": "Bedruckte Seite zeigt zu Loch 1 (zum Elko), der Punkt liegt bei Streifen 7. Der Körper ist mit Reserve gezeichnet, echt sind es 7,5 mm Tiefe.",
+      "pins": [
+        {
+          "name": "1",
+          "strip": 7,
+          "hole": 22,
+          "net": "12V_PROT",
+          "label": "+Vin"
+        },
+        {
+          "name": "2",
+          "strip": 8,
+          "hole": 22,
+          "net": "GND",
+          "label": "GND"
+        },
+        {
+          "name": "3",
+          "strip": 9,
+          "hole": 22,
+          "net": "5V_TRACO",
+          "label": "+Vout"
+        }
+      ],
+      "marks": [
+        {
+          "type": "dot",
+          "strip": 7,
+          "hole": 22,
+          "pin": "1",
+          "text": "Punkt = Pin 1"
+        }
+      ]
+    },
+    {
+      "id": "JP1",
+      "label": "Steckbrücke 5 V (abziehen, sobald USB steckt)",
+      "kind": "jumper",
+      "mount": "flat",
+      "heightMm": 9,
+      "body": {
+        "stripFrom": 8.5,
+        "holeFrom": 9.5,
+        "stripTo": 10.5,
+        "holeTo": 10.5
+      },
+      "pins": [
+        {
+          "name": "1",
+          "strip": 9,
+          "hole": 10,
+          "net": "5V_TRACO",
+          "label": "vom Traco"
+        },
+        {
+          "name": "2",
+          "strip": 10,
+          "hole": 10,
+          "net": "5V_ESP",
+          "label": "zum ESP32"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "R1",
+      "label": "100 kΩ, Spannungsteiler oben",
+      "kind": "resistor",
+      "mount": "flat",
+      "heightMm": 3,
+      "body": {
+        "stripFrom": 8.2,
+        "holeFrom": 13.5,
+        "stripTo": 10.8,
+        "holeTo": 14.5
+      },
+      "pins": [
+        {
+          "name": "1",
+          "strip": 7,
+          "hole": 14,
+          "net": "12V_PROT"
+        },
+        {
+          "name": "2",
+          "strip": 12,
+          "hole": 14,
+          "net": "ADC_BATT"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "R2",
+      "label": "22 kΩ, Spannungsteiler unten",
+      "kind": "resistor",
+      "mount": "flat",
+      "heightMm": 3,
+      "body": {
+        "stripFrom": 8.7,
+        "holeFrom": 12.5,
+        "stripTo": 11.3,
+        "holeTo": 13.5
+      },
+      "pins": [
+        {
+          "name": "1",
+          "strip": 8,
+          "hole": 13,
+          "net": "GND"
+        },
+        {
+          "name": "2",
+          "strip": 12,
+          "hole": 13,
+          "net": "ADC_BATT"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "D3",
+      "label": "BAT43, schützt GPIO1",
+      "kind": "diode",
+      "mount": "flat",
+      "heightMm": 2,
+      "body": {
+        "stripFrom": 13.2,
+        "holeFrom": 11.6,
+        "stripTo": 14.8,
+        "holeTo": 12.4
+      },
+      "pins": [
+        {
+          "name": "A",
+          "strip": 12,
+          "hole": 12,
+          "net": "ADC_BATT",
+          "label": "Anode"
+        },
+        {
+          "name": "K",
+          "strip": 16,
+          "hole": 12,
+          "net": "3V3",
+          "label": "Kathode, Ring"
+        }
+      ],
+      "marks": [
+        {
+          "type": "band",
+          "strip": 16,
+          "hole": 12,
+          "pin": "K",
+          "text": "Ring"
+        }
+      ]
+    },
+    {
+      "id": "C2",
+      "label": "100 nF, beruhigt die Messung",
+      "kind": "capacitor",
+      "mount": "flat",
+      "heightMm": 6,
+      "body": {
+        "stripFrom": 12,
+        "holeFrom": 10.6,
+        "stripTo": 14,
+        "holeTo": 11.4
+      },
+      "pins": [
+        {
+          "name": "1",
+          "strip": 12,
+          "hole": 11,
+          "net": "ADC_BATT"
+        },
+        {
+          "name": "2",
+          "strip": 14,
+          "hole": 11,
+          "net": "GND"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "J_CAN",
+      "label": "Anschluss CAN-Modul (4 kurze Drähte)",
+      "kind": "wires",
+      "mount": "flat",
+      "heightMm": 3,
+      "body": {
+        "stripFrom": 17.5,
+        "holeFrom": 10.5,
+        "stripTo": 21.5,
+        "holeTo": 11.5
+      },
+      "note": "Das vorhandene Modul hat abgewinkelte Stifte und lässt sich nicht senkrecht einstecken. Deshalb vier kurze Drähte hier einlöten und an die Stifte des Moduls löten. Die Beschriftung am Modul zählt, nicht die Position.",
+      "pins": [
+        {
+          "name": "CAN TX",
+          "strip": 18,
+          "hole": 11,
+          "net": "CAN_TX"
+        },
+        {
+          "name": "CAN RX",
+          "strip": 19,
+          "hole": 11,
+          "net": "CAN_RX"
+        },
+        {
+          "name": "GND",
+          "strip": 20,
+          "hole": 11,
+          "net": "GND"
+        },
+        {
+          "name": "3.3V",
+          "strip": 21,
+          "hole": 11,
+          "net": "3V3"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "M_CAN",
+      "label": "CAN-Modul „Auto“, liegt isoliert auf",
+      "kind": "parked-module",
+      "mount": "flat",
+      "heightMm": 14,
+      "body": {
+        "stripFrom": 8.5,
+        "holeFrom": 0.5,
+        "stripTo": 19.5,
+        "holeTo": 5
+      },
+      "note": "Schraubklemme zu Streifen 1, Stifte zu Streifen 36. Die Stifte reichen etwa bis Streifen 22. Mit Schaumklebeband isolieren. CANH und CANL kommen direkt vom Kabel in die Schraubklemme, nicht über die Platine.",
+      "pins": [],
+      "marks": [
+        {
+          "type": "terminal",
+          "strip": 9.3,
+          "hole": 2.8,
+          "text": "CANH / CANL"
+        }
+      ]
+    },
+    {
+      "id": "J_MPU",
+      "label": "GY-521 auf Buchsenleiste (8 polig)",
+      "kind": "module",
+      "mount": "plugged",
+      "heightMm": 15,
+      "body": {
+        "stripFrom": 21.35,
+        "holeFrom": 5.2,
+        "stripTo": 29.65,
+        "holeTo": 11.6
+      },
+      "note": "Bauteilseite oben, das Modul zeigt von der Buchsenleiste weg zu Loch 1. VCC liegt bei Streifen 29, INT bei Streifen 22. Liegt VCC am eigenen Modul am anderen Ende, nicht einstecken. XDA und XCL bleiben frei.",
+      "pins": [
+        {
+          "name": "INT",
+          "strip": 22,
+          "hole": 11,
+          "net": "MPU_INT"
+        },
+        {
+          "name": "AD0",
+          "strip": 23,
+          "hole": 11,
+          "net": "GND"
+        },
+        {
+          "name": "XCL",
+          "strip": 24,
+          "hole": 11,
+          "net": null
+        },
+        {
+          "name": "XDA",
+          "strip": 25,
+          "hole": 11,
+          "net": null
+        },
+        {
+          "name": "SDA",
+          "strip": 26,
+          "hole": 11,
+          "net": "I2C_SDA"
+        },
+        {
+          "name": "SCL",
+          "strip": 27,
+          "hole": 11,
+          "net": "I2C_SCL"
+        },
+        {
+          "name": "GND",
+          "strip": 28,
+          "hole": 11,
+          "net": "GND"
+        },
+        {
+          "name": "VCC",
+          "strip": 29,
+          "hole": 11,
+          "net": "3V3"
+        }
+      ],
+      "marks": [
+        {
+          "type": "pin1",
+          "strip": 29,
+          "hole": 11,
+          "pin": "VCC",
+          "text": "VCC"
+        }
+      ]
+    },
+    {
+      "id": "J_SD",
+      "label": "microSD-Modul, Signale (Kabel)",
+      "kind": "header",
+      "mount": "flat",
+      "heightMm": 9,
+      "body": {
+        "stripFrom": 29.5,
+        "holeFrom": 2.5,
+        "stripTo": 33.5,
+        "holeTo": 3.5
+      },
+      "note": "Die Reihenfolge am Modul ist anders. Jedes Kabel nach der Beschriftung am eigenen Modul stecken.",
+      "pins": [
+        {
+          "name": "CS",
+          "strip": 30,
+          "hole": 3,
+          "net": "SD_CS"
+        },
+        {
+          "name": "MOSI",
+          "strip": 31,
+          "hole": 3,
+          "net": "SD_MOSI"
+        },
+        {
+          "name": "SCK",
+          "strip": 32,
+          "hole": 3,
+          "net": "SD_SCK"
+        },
+        {
+          "name": "MISO",
+          "strip": 33,
+          "hole": 3,
+          "net": "SD_MISO"
+        }
+      ],
+      "marks": []
+    },
+    {
+      "id": "J_SDP",
+      "label": "microSD-Modul, Strom (Kabel)",
+      "kind": "header",
+      "mount": "flat",
+      "heightMm": 9,
+      "body": {
+        "stripFrom": 34.5,
+        "holeFrom": 2.5,
+        "stripTo": 36.5,
+        "holeTo": 3.5
+      },
+      "note": "Hier liegen 5 V an. Das passt nur für das vorhandene Modul mit Spannungsregler, ein 3,3-V-Modul geht daran kaputt.",
+      "pins": [
+        {
+          "name": "VCC 5V",
+          "strip": 35,
+          "hole": 3,
+          "net": "5V_ESP"
+        },
+        {
+          "name": "GND",
+          "strip": 36,
+          "hole": 3,
+          "net": "GND"
+        }
+      ],
+      "marks": []
+    }
+  ],
+  "bridges": [
+    {
+      "id": "B1",
+      "from": {
+        "strip": 1,
+        "hole": 15
+      },
+      "to": {
+        "strip": 8,
+        "hole": 15
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "Masse vom Eingang zum Traco"
+    },
+    {
+      "id": "B2",
+      "from": {
+        "strip": 8,
+        "hole": 8
+      },
+      "to": {
+        "strip": 14,
+        "hole": 8
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "Masse zum Sammelstreifen 14"
+    },
+    {
+      "id": "B3",
+      "from": {
+        "strip": 14,
+        "hole": 10
+      },
+      "to": {
+        "strip": 20,
+        "hole": 10
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "Masse CAN-Modul"
+    },
+    {
+      "id": "B4",
+      "from": {
+        "strip": 14,
+        "hole": 7
+      },
+      "to": {
+        "strip": 36,
+        "hole": 7
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "Masse ESP32 und microSD"
+    },
+    {
+      "id": "B5",
+      "from": {
+        "strip": 28,
+        "hole": 10
+      },
+      "to": {
+        "strip": 36,
+        "hole": 10
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "Masse GY-521"
+    },
+    {
+      "id": "B6",
+      "from": {
+        "strip": 23,
+        "hole": 9
+      },
+      "to": {
+        "strip": 28,
+        "hole": 9
+      },
+      "net": "GND",
+      "color": "schwarz",
+      "purpose": "AD0 auf Masse, legt die Adresse des GY-521 auf 0x68"
+    },
+    {
+      "id": "B7",
+      "from": {
+        "strip": 10,
+        "hole": 6
+      },
+      "to": {
+        "strip": 35,
+        "hole": 6
+      },
+      "net": "5V_ESP",
+      "color": "rot",
+      "purpose": "5 V von der Steckbrücke zum ESP32 und zur microSD"
+    },
+    {
+      "id": "B8",
+      "from": {
+        "strip": 16,
+        "hole": 9
+      },
+      "to": {
+        "strip": 21,
+        "hole": 9
+      },
+      "net": "3V3",
+      "color": "orange",
+      "purpose": "3,3 V CAN-Modul"
+    },
+    {
+      "id": "B9",
+      "from": {
+        "strip": 16,
+        "hole": 8
+      },
+      "to": {
+        "strip": 29,
+        "hole": 8
+      },
+      "net": "3V3",
+      "color": "orange",
+      "purpose": "3,3 V GY-521"
+    },
+    {
+      "id": "B10",
+      "from": {
+        "strip": 29,
+        "hole": 14
+      },
+      "to": {
+        "strip": 27,
+        "hole": 12
+      },
+      "net": "I2C_SCL",
+      "color": "gelb",
+      "purpose": "GPIO9 zu SCL"
+    },
+    {
+      "id": "B11",
+      "from": {
+        "strip": 20,
+        "hole": 14
+      },
+      "to": {
+        "strip": 22,
+        "hole": 12
+      },
+      "net": "MPU_INT",
+      "color": "weiß",
+      "purpose": "GPIO6 zu INT"
+    },
+    {
+      "id": "B12",
+      "from": {
+        "strip": 12,
+        "hole": 18
+      },
+      "to": {
+        "strip": 18,
+        "hole": 18
+      },
+      "net": "ADC_BATT",
+      "color": "blau",
+      "purpose": "Spannungsteiler zu GPIO1, liegt unter dem ESP32"
+    }
+  ],
+  "cuts": [
+    {
+      "strip": 20,
+      "hole": 13
+    },
+    {
+      "strip": 21,
+      "hole": 13
+    },
+    {
+      "strip": 22,
+      "hole": 13
+    },
+    {
+      "strip": 23,
+      "hole": 13
+    },
+    {
+      "strip": 24,
+      "hole": 13
+    },
+    {
+      "strip": 25,
+      "hole": 13
+    },
+    {
+      "strip": 27,
+      "hole": 13
+    },
+    {
+      "strip": 28,
+      "hole": 13
+    },
+    {
+      "strip": 29,
+      "hole": 13
+    },
+    {
+      "strip": 15,
+      "hole": 17
+    },
+    {
+      "strip": 16,
+      "hole": 17
+    },
+    {
+      "strip": 17,
+      "hole": 17
+    },
+    {
+      "strip": 18,
+      "hole": 17
+    },
+    {
+      "strip": 19,
+      "hole": 17
+    },
+    {
+      "strip": 20,
+      "hole": 17
+    },
+    {
+      "strip": 21,
+      "hole": 17
+    },
+    {
+      "strip": 22,
+      "hole": 17
+    },
+    {
+      "strip": 23,
+      "hole": 17
+    },
+    {
+      "strip": 24,
+      "hole": 17
+    },
+    {
+      "strip": 25,
+      "hole": 17
+    },
+    {
+      "strip": 26,
+      "hole": 17
+    },
+    {
+      "strip": 27,
+      "hole": 17
+    },
+    {
+      "strip": 28,
+      "hole": 17
+    },
+    {
+      "strip": 29,
+      "hole": 17
+    },
+    {
+      "strip": 30,
+      "hole": 17
+    },
+    {
+      "strip": 31,
+      "hole": 17
+    },
+    {
+      "strip": 32,
+      "hole": 17
+    },
+    {
+      "strip": 33,
+      "hole": 17
+    },
+    {
+      "strip": 34,
+      "hole": 17
+    },
+    {
+      "strip": 35,
+      "hole": 17
+    }
+  ],
+  "nets": [
+    {
+      "id": "GND",
+      "label": "Masse",
+      "color": "#1d1d1f"
+    },
+    {
+      "id": "12V_IN",
+      "label": "+12 V vom Kabel, hinter der Sicherung",
+      "color": "#a3123a"
+    },
+    {
+      "id": "12V_PROT",
+      "label": "12 V hinter der Diode 1N5819",
+      "color": "#d7263d"
+    },
+    {
+      "id": "5V_TRACO",
+      "label": "5 V vom Traco, vor der Steckbrücke",
+      "color": "#e8590c"
+    },
+    {
+      "id": "5V_ESP",
+      "label": "5 V hinter der Steckbrücke",
+      "color": "#e03131"
+    },
+    {
+      "id": "3V3",
+      "label": "3,3 V vom ESP32",
+      "color": "#f08c00"
+    },
+    {
+      "id": "ADC_BATT",
+      "label": "Batteriespannung, geteilt, an GPIO1",
+      "color": "#1c7ed6"
+    },
+    {
+      "id": "CAN_TX",
+      "label": "GPIO4 zu CAN TX",
+      "color": "#2b8a3e"
+    },
+    {
+      "id": "CAN_RX",
+      "label": "GPIO5 von CAN RX",
+      "color": "#66a80f"
+    },
+    {
+      "id": "I2C_SDA",
+      "label": "GPIO8 SDA",
+      "color": "#0b7285"
+    },
+    {
+      "id": "I2C_SCL",
+      "label": "GPIO9 SCL",
+      "color": "#e0b100"
+    },
+    {
+      "id": "MPU_INT",
+      "label": "GPIO6 INT",
+      "color": "#868e96"
+    },
+    {
+      "id": "SD_CS",
+      "label": "GPIO10 CS",
+      "color": "#9c36b5"
+    },
+    {
+      "id": "SD_MOSI",
+      "label": "GPIO11 MOSI",
+      "color": "#7048e8"
+    },
+    {
+      "id": "SD_SCK",
+      "label": "GPIO12 SCK",
+      "color": "#4263eb"
+    },
+    {
+      "id": "SD_MISO",
+      "label": "GPIO13 MISO",
+      "color": "#c2255c"
+    }
+  ],
+  "reserved": [
+    {
+      "label": "GPIO21: frei halten, später Standby des CAN-Moduls",
+      "component": "ESP32",
+      "pin": "GPIO21",
+      "strip": 32,
+      "holeFrom": 18,
+      "holeTo": 23
+    }
+  ],
+  "buildSteps": [
+    {
+      "step": 1,
+      "title": "ESP32 ausmessen und alles trocken auslegen",
+      "parts": [
+        "ESP32",
+        "J_IN",
+        "U1",
+        "C1",
+        "M_CAN",
+        "J_MPU"
+      ],
+      "text": "Abstand der beiden Stiftreihen von Stiftmitte zu Stiftmitte messen und danach das Loch für die rechte Buchsenleiste wählen (Zuordnung steht unten bei der Prüfung). Reihenfolge der Beschriftung auf ESP32, CAN-Modul und GY-521 mit dem Plan vergleichen. Alle Teile ohne Lot auf die noch nicht zugeschnittene Platine legen. Vom Rand der Eingangsklemme bis zu den USB-Buchsen sind es rund 96 mm, das Gehäuse ist innen nur etwa 97 mm lang (berechnet, nicht gemessen).",
+      "check": {
+        "measure": "Mit dem Lineal: Reihenabstand am ESP32, Innenlänge und Innenbreite des Gehäuses.",
+        "expected": "22,9 mm: Loch 24. 25,4 mm: Loch 25. 27,9 mm: Loch 26. Bei jedem anderen Wert nicht weiterbauen. Gehäuse innen mindestens 97 x 68 mm, sonst zuerst die Klemme weglassen und die Kabel direkt einlöten."
+      }
+    },
+    {
+      "step": 2,
+      "title": "Platine zuschneiden, bohren und beschriften",
+      "parts": [],
+      "text": "Auf 36 Streifen mal 26 Löcher zuschneiden, also 91,4 mm quer zu den Streifen und 66 mm entlang der Streifen. Auf der großen Platine zuerst nachsehen, in welche Richtung die Streifen laufen. Gesägt wird durch die jeweils nächste Lochreihe. Oben (Bauteilseite, ohne Kupfer) links oben Streifen 1, Loch 1 anzeichnen, dazu jeden fünften Streifen und jedes fünfte Loch. Ecken nur so weit abschrägen, wie es die Gehäusesäulen verlangen. Drei Schraubenlöcher mit 3,2 mm bohren: Streifen 5 Loch 2, Streifen 5 Loch 25, Streifen 24 Loch 2.",
+      "check": {
+        "measure": "Streifen und Löcher zählen, danach benachbarte Streifen mit dem Durchgangspiepser prüfen.",
+        "expected": "36 Streifen, 26 Löcher. Kein Piepsen zwischen Nachbarn."
+      }
+    },
+    {
+      "step": 3,
+      "title": "30 Kupferstreifen trennen",
+      "parts": [],
+      "text": "Neun Trennstellen liegen in Loch 13 (Streifen 20 bis 25 und 27 bis 29), 21 in Loch 17 (Streifen 15 bis 35). Getrennt wird auf der Kupferseite. Dort ist alles gespiegelt: Platine über die lange Kante umdrehen, Streifen 1 bleibt oben. Von links gezählt ist Loch 13 jetzt das 14. Loch und Loch 17 das 10. Loch. Deshalb von oben eine Nadel durchstecken und das Loch unten markieren. Dann mit einem 3-mm-Bohrer von Hand das Kupfer rund um das Loch wegdrehen.",
+      "check": {
+        "measure": "Durchgang links gegen rechts von jeder Trennstelle.",
+        "expected": "Kein Piepsen an allen 30 Stellen. Streifen 26 piepst zwischen Loch 11 und 15, Streifen 36 zwischen Loch 15 und 24: Beide bleiben dort ganz."
+      }
+    },
+    {
+      "step": 4,
+      "title": "12 Drahtbrücken einlöten",
+      "parts": [
+        "B1",
+        "B2",
+        "B3",
+        "B4",
+        "B5",
+        "B6",
+        "B7",
+        "B8",
+        "B9",
+        "B10",
+        "B11",
+        "B12"
+      ],
+      "text": "Isolierten Draht auf der Bauteilseite flach verlegen, nur die Enden abisolieren. Die Nummern in der Zeichnung stehen auch in der Liste. Jeden Draht nach dem Löten abhaken.",
+      "check": {
+        "measure": "Durchgang zwischen Anfang und Ende jeder Brücke, danach zwischen Masse (Streifen 14), 5 V (Streifen 10), 3,3 V (Streifen 16, Loch 1 bis 16) und Messleitung (Streifen 12).",
+        "expected": "Jede Brücke piepst. Zwischen den vier Leitungen piepst nichts."
+      }
+    },
+    {
+      "step": 5,
+      "title": "Spannungsteiler einlöten",
+      "parts": [
+        "R1",
+        "R2"
+      ],
+      "text": "Vor dem Einlöten beide Widerstände einzeln messen, damit sie nicht vertauscht werden.",
+      "check": {
+        "measure": "Widerstand Streifen 7 gegen 12, Streifen 12 gegen 8, Streifen 7 gegen 8.",
+        "expected": "Rund 100 kΩ, 22 kΩ und 122 kΩ."
+      }
+    },
+    {
+      "step": 6,
+      "title": "Kleine Bauteile an GPIO1",
+      "parts": [
+        "C2",
+        "D3"
+      ],
+      "text": "Der Ring der BAT43 zeigt zu Streifen 16. Der Kondensator hat keine Richtung.",
+      "check": {
+        "measure": "Diodentest: rote Spitze auf Streifen 12, schwarze auf Streifen 16 (Loch 1 bis 16). Danach Spitzen tauschen.",
+        "expected": "Etwa 0,2 bis 0,5 V, andersherum keine Anzeige (OL)."
+      }
+    },
+    {
+      "step": 7,
+      "title": "Schutzdioden einlöten",
+      "parts": [
+        "D1",
+        "D2"
+      ],
+      "text": "Beide Ringe zeigen zu Streifen 7. Eine falsch herum eingelötete P6KE24A löst später sofort die Sicherung aus. Passen ihre dicken Beine nicht durch, die zwei Löcher auf 1,2 mm aufbohren.",
+      "check": {
+        "measure": "Diodentest 1: rot auf Streifen 3, schwarz auf Streifen 7. Diodentest 2: rot auf Streifen 8, schwarz auf Streifen 7. Beide danach getauscht.",
+        "expected": "Test 1 etwa 0,15 bis 0,45 V, Test 2 etwa 0,4 bis 0,8 V. Getauscht jeweils keine Anzeige (OL)."
+      }
+    },
+    {
+      "step": 8,
+      "title": "Buchsen, Stifte, CAN-Drähte und Eingang einlöten",
+      "parts": [
+        "ESP32",
+        "J_MPU",
+        "J_CAN",
+        "J_SD",
+        "J_SDP",
+        "JP1",
+        "J_IN"
+      ],
+      "text": "Erst einen Pin je Leiste löten, gerade ausrichten, dann den Rest. Zum Ausrichten die ESP32-Buchsen auf den ESP32 stecken, beim Löten aber zügig arbeiten. Die freien Enden der vier CAN-Drähte noch nicht abisolieren und einzeln festkleben. Abisoliert wird erst in Schritt 14, sonst berühren sich 3,3 V und Masse, sobald Strom da ist.",
+      "check": {
+        "measure": "Durchgang von der ESP32-Buchse zum Ziel, bei den CAN-Drähten an der Lötstelle: GPIO4 zu CAN TX, GPIO5 zu CAN RX, GPIO6 zu INT, GPIO8 zu SDA, GPIO9 zu SCL, GPIO10 bis 13 zu CS, MOSI, SCK, MISO, GPIO1 zu Streifen 12. Dann jeden Buchsenkontakt gegen seinen Nachbarn und Streifen 14 gegen Streifen 15, Loch 1 bis 16 (Masse gegen 3,3 V des ESP32).",
+        "expected": "Jede genannte Verbindung piepst, kein Nachbarpaar piepst."
+      }
+    },
+    {
+      "step": 9,
+      "title": "Elko und Traco einlöten",
+      "parts": [
+        "C1",
+        "U1"
+      ],
+      "text": "Minusstreifen des Elkos zu Loch 18 in Streifen 8. Die bedruckte Seite des Traco zeigt zum Elko, der Punkt liegt bei Streifen 7.",
+      "check": {
+        "measure": "Ohne Strom: Widerstand Streifen 7 gegen 8, Streifen 9 gegen 8 und bei abgezogener Steckbrücke Streifen 9 gegen 10.",
+        "expected": "Kein dauerhaftes Piepsen, kein Wert nahe 0 Ω. Der Wert an Streifen 7 darf langsam steigen, dann lädt sich der Elko."
+      }
+    },
+    {
+      "step": 10,
+      "title": "Erster Strom, ohne ESP32 und Module",
+      "parts": [
+        "J_IN",
+        "U1"
+      ],
+      "text": "Steckbrücke ab. Labornetzteil auf 12 V und 100 mA Begrenzung stellen, ersatzweise ein 9-V-Block mit Anschlussclip. Vor dem Anklemmen mit dem Multimeter prüfen, welche Leitung Plus ist. Nicht im Auto. Bei Rauch, Geruch oder Hitze sofort trennen.",
+      "check": {
+        "measure": "Gegen Masse (Streifen 8): Streifen 7, 9, 10 und 12.",
+        "expected": "Bei 12 V: Streifen 7 etwa 11,6 bis 11,9 V, Streifen 9 etwa 5,0 V, Streifen 10 genau 0 V, Streifen 12 etwa 2,1 V. Beim 9-V-Block Streifen 12 etwa 1,6 V."
+      }
+    },
+    {
+      "step": 11,
+      "title": "Steckbrücke prüfen",
+      "parts": [
+        "JP1"
+      ],
+      "text": "Strom aus, Steckbrücke aufsetzen, Strom an. Der ESP32 ist noch nicht gesteckt.",
+      "check": {
+        "measure": "An der leeren ESP32-Buchse gegen GND: Pin 5V und beide Pins 3V3.",
+        "expected": "Pin 5V etwa 5,0 V. An 3V3 höchstens etwa 2 V, das ist der Reststrom über die BAT43. Bei 5 V sofort abschalten und Fehler suchen."
+      }
+    },
+    {
+      "step": 12,
+      "title": "ESP32 einstecken, nur USB",
+      "parts": [
+        "ESP32"
+      ],
+      "text": "12 V abklemmen, Steckbrücke abziehen. ESP32 mit der Antenne zu Streifen 1 einstecken, dann USB anschließen.",
+      "check": {
+        "measure": "Gegen Masse: Streifen 16 (Loch 1 bis 16), Lötstelle 3.3V des CAN-Anschlusses (Streifen 21, Loch 11), Pin VCC am GY-521, Streifen 9, Streifen 35 (Loch 1 bis 16).",
+        "expected": "Dreimal etwa 3,3 V. Streifen 9 bleibt bei 0 V. Streifen 35 je nach Board etwa 4,5 bis 5 V. Deutlich weniger ist kein Lötfehler: Dann gibt das Board die USB-Spannung nicht weiter und die microSD läuft nur über den Traco."
+      }
+    },
+    {
+      "step": 13,
+      "title": "ESP32 über den Traco betreiben",
+      "parts": [
+        "ESP32",
+        "JP1"
+      ],
+      "text": "USB abziehen, erst dann Steckbrücke aufsetzen und 12 V anklemmen. Labornetzteil auf 500 mA Begrenzung stellen. Ohne Labornetzteil: ein 12-V-Steckernetzteil mit der 1-A-Sicherung in der Plusleitung (vorher den Aufdruck lesen, dort muss 1 stehen), angeschlossen über eine Hohlbuchse mit Schraubklemmen. Vorher mit dem Multimeter prüfen, welche Klemme Plus ist. Ein 9-V-Block ist dafür zu schwach.",
+      "check": {
+        "measure": "Gegen Masse: Streifen 35 und 16 (jeweils Loch 1 bis 16) und Streifen 12.",
+        "expected": "Etwa 5,0 V, 3,3 V und 2,1 V."
+      }
+    },
+    {
+      "step": 14,
+      "title": "Module einzeln anschließen",
+      "parts": [
+        "M_CAN",
+        "J_CAN",
+        "J_MPU",
+        "J_SD",
+        "J_SDP"
+      ],
+      "text": "Vor jedem Modul den Strom abschalten. Die vier Drähte des CAN-Anschlusses jetzt abisolieren und an die Stifte des CAN-Moduls löten, sie kreuzen sich dabei. Reihenfolge: CAN-Modul „Auto“, GY-521, microSD. Jedes Kabel nach der Beschriftung am Modul prüfen, nicht nach der Position.",
+      "check": {
+        "measure": "Stromlos am CAN-Modul zwischen CANH und CANL. Mit Strom nach jedem Modul Streifen 35 und 16 (jeweils Loch 1 bis 16).",
+        "expected": "Stromlos kein Wert um 120 Ω. Mit Strom weiter etwa 5,0 V und 3,3 V."
+      }
+    },
+    {
+      "step": 15,
+      "title": "OBD-Kabel und Sicherung anschließen",
+      "parts": [
+        "J_IN",
+        "M_CAN"
+      ],
+      "text": "Der Stecker steckt dabei nirgends. Zuerst die Öffnung für das Kabel ins Gehäuse schneiden und das Kabel hindurchführen. Ader 16 wenige Zentimeter hinter dem Stecker aus dem Kabel lösen, dort durchschneiden und den Sicherungshalter zwischen die beiden Schnittenden setzen, nicht ans freie Ende. Beide Verbindungen isolieren, die Sicherung noch nicht einsetzen. Erst danach am freien Ende die Isolierung entfernen und Ader 16 an Plus anschließen, Pin 4 und 5 zusammen an Minus. Pin 6 kommt an CANH und Pin 14 an CANL, direkt in die Schraubklemme des CAN-Moduls und auf dem Weg dorthin verdrillt. Zuletzt den Aufdruck der Sicherung lesen: Dort muss 1 stehen. Nie mehr als 2 A einsetzen, sonst schützt sie das dünne Kabel nicht.",
+      "check": {
+        "measure": "Durchgang vom Stecker aus: Pin 16 zu Plus, erst ohne, dann mit Sicherung. Danach Pin 4 und 5 zu Minus, Pin 6 zu CANH, Pin 14 zu CANL.",
+        "expected": "Pin 16 piept nur mit eingesetzter Sicherung. Alle anderen Paare piepen."
+      }
+    },
+    {
+      "step": 16,
+      "title": "Einbauen",
+      "parts": [],
+      "text": "Öffnungen für USB und Speicherkarte ins Gehäuse schneiden. Platine mit M3-Schrauben auf drei Abstandshalter setzen und die USB-Seite mit Schaumstoff unterlegen. CAN-Modul mit Schaumklebeband befestigen, Kabel gegen Zug sichern. Der USB-Stecker muss sich ganz einstecken lassen, ohne dass sich die Platine biegt. Vor dem Auto die Prüfliste in docs/hardware.md abarbeiten. Für jedes spätere Firmware-Update: Dongle aus dem Auto ziehen, Steckbrücke abnehmen, erst dann USB anstecken. Danach zuerst USB ab, dann die Brücke wieder aufsetzen.",
+      "check": {
+        "measure": "Stromlos am Stecker: Pin 16 gegen Pin 4, 5, 6 und 14.",
+        "expected": "Kein dauerhaftes Piepsen. Ein kurzes Piepsen gegen Pin 4 oder 5 ist der Elko."
+      }
+    }
+  ]
+}

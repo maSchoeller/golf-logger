@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Golf-Logger</title>
+<meta name="description" content="Eigener OBD2-Dongle mit iPhone-App: Stand, Bestellliste, Aufbau und App-Entwurf.">
+<meta name="claude:search" content="Projektseite für einen selbst gebauten OBD2-Dongle mit ESP32 und iPhone-App. Man hakt Bauteile auf einer Bestellliste ab, folgt einer bebilderten Aufbau- und Lötanleitung und probiert einen klickbaren App-Entwurf mit CarPlay-Kachel aus. Ruhige, helle oder dunkle Gestaltung im Stil einer Produktseite. Auch: Bauanleitung, Fahrtenlogger, Stripboard-Plan.">
+<link rel="icon" href="img/icon.svg">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/index.css">
+</head>
+<body>
+<a class="skip" href="#jetzt">Zum Inhalt</a>
+<nav class="nav" aria-label="Hauptmenü"><div class="wrap">
+  <a href="index.html" aria-current="page">Golf-Logger</a><a href="#teile">Teile</a><a href="aufbau.html">Aufbau</a><a href="app.html">App</a>
+</div></nav>
+
+<main>
+<header class="hero"><div class="wrap">
+  <h1>Golf-Logger</h1>
+  <p class="lead">Ein selbst gebauter Stecker liest mit, was der Golf über jede Fahrt weiß. Das iPhone macht daraus Verbrauch, Temperaturen und eine Fahrtenliste.</p>
+  <div class="btns"><a class="btn" href="#jetzt">Was jetzt dran ist</a><a class="btn quiet" href="app.html">App ausprobieren</a></div>
+  <div class="scene" id="scene" role="img" aria-label="OBD-Stecker, Dongle mit ESP32 und iPhone mit der App"></div>
+</div></header>
+
+<section id="jetzt"><div class="wrap">
+  <div class="head"><h2>Was jetzt dran ist</h2>
+    <p class="lead">Ziel der ersten Etappe: Drehzahl und Kühlmitteltemperatur aus dem echten Auto auf dem Laptop. Gelötet wird dafür nichts.</p></div>
+  <ol class="next" id="steps">
+    <li><div><h3><a href="aufbau.html#selbsttest">Werkzeug auf dem PC installieren</a></h3><p>ESP-IDF 6.1.1 übersetzt die Firmware und spielt sie per USB auf den ESP32. Zwei Befehle, bis zu 1,8 GB zu laden.</p></div><span class="st go">Geht sofort</span></li>
+    <li><div><h3><a href="aufbau.html#selbsttest">Selbsttest</a></h3><p>Ein ESP32, ein CAN-Modul, vier Kabel. Zeigt, ob Modul und Verdrahtung funktionieren.</p></div><span class="st">Wartet auf die Dupont-Kabel</span></li>
+    <li><div><h3><a href="aufbau.html#schreibtisch">Schreibtischtest</a></h3><p>Das zweite Board spielt den Golf und liefert erfundene Werte.</p></div><span class="st">Wartet auf den zweiten ESP32</span></li>
+    <li><div><h3><a href="aufbau.html#auto">Erste echte Werte</a></h3><p>Drei Leitungen ans Auto, Laptop auf dem Beifahrersitz, Motor an.</p></div><span class="st">Nach dem Schreibtischtest</span></li>
+    <li><div><h3><a href="aufbau.html#loeten">Platine löten</a></h3><p>Aus dem losen Aufbau wird ein fester Dongle im Gehäuse.</p></div><span class="st">Erst nach echten Werten</span></li>
+  </ol>
+</div></section>
+
+<section class="alt" id="teile"><div class="wrap">
+  <div class="head"><h2>Teile</h2>
+    <p class="lead">Hak ab, was du hast. Die Häkchen bleiben in diesem Browser gespeichert.</p></div>
+  <div class="tools"><p id="count" aria-live="polite"></p><button class="btn" id="copy">Offene Teile kopieren</button></div>
+  <div id="list"></div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="head"><h2>Der Weg bis zur fertigen App</h2></div>
+  <ol class="road">
+    <li class="now"><i></i><div><h3>Erste Werte</h3><p><b>Hier stehen wir.</b> Selbsttest, Schreibtisch, dann das Auto per Kabel am Laptop.</p></div></li>
+    <li><i></i><div><h3>Eigenständiger Dongle</h3><p>Platine löten, Fahrten auf der Speicherkarte sichern, Stromverbrauch bei abgestelltem Auto messen.</p></div></li>
+    <li><i></i><div><h3>iPhone-App</h3><p>Verbindet sich beim Einsteigen von selbst und zeigt die Fahrt auch auf dem CarPlay-Bildschirm. Den CarPlay-Teil prüfen wir vorab mit erfundenen Werten.</p></div></li>
+    <li><i></i><div><h3>Auswertung in der Cloud</h3><p>Rohdaten nach Azure, dort in lesbare Werte übersetzt. Alte Fahrten lassen sich so später neu auswerten.</p></div></li>
+    <li><i></i><div><h3>Tankbuch und Widgets</h3></div></li>
+    <li><i></i><div><h3>Spezielle VW-Werte</h3><p>Alles, was über die genormten Abfragen hinausgeht. Welche Kennungen dein Motor kennt, zeigt sich erst am Auto.</p></div></li>
+  </ol>
+</div></section>
+
+<section class="alt"><div class="wrap two">
+  <div><h2>Fünf Regeln am Auto</h2>
+    <ul class="rules">
+      <li><b>Nach jeder Messung abziehen</b><span>Bis der Stromverbrauch bei abgestelltem Auto geprüft ist.</span></li>
+      <li><b>Laptop nur im Akkubetrieb</b><span>USB verbindet seine Masse mit der des Autos.</span></li>
+      <li><b>Fertige Platine: erst aus dem Auto, dann an USB</b><span>Vorher auch die 5-V-Steckbrücke abnehmen. Nach dem Update zuerst USB ab, dann die Brücke wieder drauf.</span></li>
+      <li><b>Vor Starthilfe mit 24 V oder Booster abziehen</b><span>Die Schutzdiode wird sonst sehr heiß.</span></li>
+      <li><b>Nur löten, wenn nichts im Auto steckt</b><span>Pin 16 führt immer Strom, auch bei abgezogenem Schlüssel.</span></li>
+    </ul></div>
+  <div><h2>Kurz erklärt</h2>
+    <details><summary>Warum darf der Dongle nicht immer fragen?</summary><p>Der OBD-Stecker hat Dauerstrom, der Dongle läuft also weiter, wenn das Auto aus ist. Fragt er dann weiter, können Steuergeräte wach bleiben und die Batterie leeren. Er sendet deshalb von selbst nur bei laufendem Motor und hört auf, sobald der Motor aus ist.</p></details>
+    <details><summary>Kann er etwas am Auto verstellen?</summary><p>Die Firmware sendet nur Leseanfragen, alles andere sperrt eine einzige, dafür zuständige Datei. Auch Fehlercodes kann er nur lesen, nicht löschen.</p></details>
+    <details><summary>Was ist OBD-Modus 02?</summary><p>Ein Schnappschuss. Tritt ein Fehler auf, speichert das Steuergerät die Werte dieses Moments, etwa Drehzahl, Temperatur und Tempo. Modus 02 liest diesen Schnappschuss. Er ändert nichts.</p></details>
+    <details><summary>Was sind Dupont-Kabel?</summary><p>Kurze Kabel mit kleinen Steckhülsen an beiden Enden. Sie passen direkt auf die Stifte von ESP32 und CAN-Modul. „Buchse auf Buchse“ ist die richtige Sorte.</p></details>
+    <details><summary>Und Strom sparen?</summary><p>Ist Feinarbeit für die zweite Etappe. Ein Pin am ESP32 ist dafür schon reserviert, mehr muss jetzt nicht entschieden werden.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="wrap small"><span>Golf-Logger, privates Projekt. Nachbau auf eigene Gefahr.</span><a href="https://github.com/maSchoeller/golf-logger">Quellcode auf GitHub</a></div></footer>
+<div class="toast" role="status" id="toast"></div>
+<script src="js/parts.js"></script>
+<script src="js/index.js"></script>
+</body>
+</html>
