@@ -1,0 +1,57 @@
+# OS / IDE
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vs/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.claude/settings.local.json
+.claude/worktrees/
+
+# Geheimnisse und Signatur
+.env
+.env.*
+!.env.example
+*.p8
+*.p12
+*.pem
+*.key
+*.cer
+*.mobileprovision
+secrets.h
+appsettings.*.local.json
+local.settings.json
+
+# Aufgezeichnete Fahrten
+/data/
+/recordings/
+
+# Firmware (PlatformIO / ESP-IDF)
+.pio/
+sdkconfig.old
+managed_components/
+
+# iOS (Xcode-Projekt entsteht per XcodeGen)
+*.xcodeproj/
+*.xcworkspace/
+xcuserdata/
+DerivedData/
+.build/
+*.ipa
+*.dSYM/
+
+# .NET
+bin/
+obj/
+*.user
+TestResults/
+
+# Web
+node_modules/
+dist/
+*.log
+
+# Build
+build/
